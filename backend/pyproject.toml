@@ -1,6 +1,6 @@
 [project]
 name = "studyassistant-backend"
-version = "0.1.0"
+version = "0.9.5"
 description = "Backend local de AI Study Assistant (FastAPI sobre Unix socket)"
 requires-python = ">=3.13,<3.14"
 dependencies = [

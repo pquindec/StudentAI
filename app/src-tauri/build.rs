@@ -16,6 +16,9 @@ fn main() {
             "list_recoverable_recordings",
             "recover_recording",
             "discard_recording",
+            "open_ollama_download",
+            "check_update",
+            "install_update",
         ]),
     ))
     .expect("failed to run tauri-build");

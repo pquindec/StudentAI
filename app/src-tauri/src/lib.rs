@@ -2,6 +2,7 @@ mod backend;
 mod grants;
 mod proxy;
 mod recorder;
+mod updater;
 
 use backend::{Backend, BackendStatus};
 use grants::Grants;
@@ -397,6 +398,17 @@ fn discard_recording(recorder: State<'_, Recorder>, id: String) -> Result<(), St
     recorder.discard(&id)
 }
 
+/// Abre la página oficial de descarga de Ollama en el navegador (asistente de configuración).
+/// La URL es fija: el frontend no puede abrir otra.
+#[tauri::command]
+fn open_ollama_download() -> Result<(), String> {
+    std::process::Command::new("/usr/bin/open")
+        .arg("https://ollama.com/download/mac")
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| format!("No se pudo abrir el navegador: {e}"))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let app = tauri::Builder::default()
@@ -406,6 +418,7 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Grants::default())
         .setup(|app| {
             let root = app.path().app_data_dir()?.join("recordings");
@@ -435,7 +448,10 @@ pub fn run() {
             stop_recording,
             list_recoverable_recordings,
             recover_recording,
-            discard_recording
+            discard_recording,
+            open_ollama_download,
+            updater::check_update,
+            updater::install_update
         ])
         .build(tauri::generate_context!())
         .expect("error al construir la aplicación");

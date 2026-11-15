@@ -163,3 +163,18 @@ test('crear un examen a mano, editarlo y hacerlo', async ({ page, backend }) => 
   await page.getByRole('button', { name: 'Duplicar para editar' }).click()
   await expect(page.getByRole('textbox', { name: 'Título' })).toHaveValue('Repaso de redes (copia)')
 })
+
+test('asistente de configuración desde Configuración', async ({ page, backend }) => {
+  void backend
+  await page.goto('/')
+  await go(page, 'Configuración')
+  await page.getByRole('button', { name: 'Asistente de configuración' }).click()
+  await expect(page.getByRole('heading', { name: 'Preparar la app' })).toBeVisible()
+  await expect(page.getByText('Ollama e2e está en marcha.')).toBeVisible()
+  // Los modelos de Ollama ya están (Ollama simulado); falta el de transcripción.
+  await expect(page.getByText('qwen3-embedding:0.6b')).toBeVisible()
+  await expect(page.getByText('✓ Instalado')).toHaveCount(3)
+  await expect(page.getByRole('button', { name: 'Descargar' })).toHaveCount(1)
+  await page.getByRole('button', { name: 'Seguir sin terminar' }).click()
+  await expect(page.getByRole('heading', { name: 'Preparar la app' })).toHaveCount(0)
+})

@@ -34,6 +34,9 @@ Formato único:
 | GET | `/api/v1/stt` | whisper.cpp disponible, modelos (instalado, descarga en curso), modelo e idioma elegidos |
 | PUT | `/api/v1/stt/settings` | `{model?, language?: auto\|es\|en, audio_keep_days?: 0\|7\|30}` (0 = conservar el audio siempre) |
 | POST | `/api/v1/stt/models/{id}/download` | Descarga explícita (202); también descarga el VAD si falta |
+| GET | `/api/v1/setup` | Asistente de configuración (Fase 10): Ollama en marcha y versión, modelos de Ollama (`installed`, `required`, `progress`, `error`), `ffmpeg`, `whisper`, `stt_ready`, `stt_progress`, `ready`, `seen` |
+| POST | `/api/v1/setup/models/{name}/pull` | Descarga un modelo de Ollama del catálogo (202; trabajo `pull_model`, sin duplicar); otro nombre → 404 |
+| POST | `/api/v1/setup/seen` | El asistente ya se mostró (no vuelve a abrirse solo) |
 | POST | `/api/v1/sources/{id}/transcribe` | `{language?}` — (re)transcribir un audio; la versión anterior se conserva. 400 `audio_deleted` si el audio ya se borró |
 | GET | `/api/v1/sources/{id}/audio` | Audio en disco: `state` full (original + copia ligera) \| light (solo copia ligera) \| deleted, `bytes`, `expires_at` (cuándo se borra solo), `deletable` |
 | DELETE | `/api/v1/sources/{id}/audio` | Borra el audio de una clase ya transcrita (409 `not_transcribed` si no lo está o hay tareas en curso). La transcripción no se toca |

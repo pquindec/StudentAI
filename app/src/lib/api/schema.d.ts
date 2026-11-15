@@ -1320,6 +1320,60 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/setup': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Status */
+    get: operations['status_api_v1_setup_get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/setup/models/{name}/pull': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Pull
+     * @description Descarga pedida por el usuario: la hace Ollama desde su registro.
+     */
+    post: operations['pull_api_v1_setup_models__name__pull_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/setup/seen': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Seen */
+    post: operations['seen_api_v1_setup_seen_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -2964,6 +3018,47 @@ export interface components {
       held_at?: string | null
       /** Notes */
       notes?: string | null
+    }
+    /** SetupModelOut */
+    SetupModelOut: {
+      /** Name */
+      name: string
+      /**
+       * Purpose
+       * @enum {string}
+       */
+      purpose: 'main' | 'embed' | 'light'
+      /** Required */
+      required: boolean
+      /** Installed */
+      installed: boolean
+      /** Progress */
+      progress: number | null
+      /** Error */
+      error: string | null
+    }
+    /** SetupOut */
+    SetupOut: {
+      /** Ollama Running */
+      ollama_running: boolean
+      /** Ollama Version */
+      ollama_version: string | null
+      /** Models */
+      models: components['schemas']['SetupModelOut'][]
+      /** Ffmpeg */
+      ffmpeg: boolean
+      /** Whisper */
+      whisper: boolean
+      /** Stt Ready */
+      stt_ready: boolean
+      /** Stt Model */
+      stt_model: string
+      /** Stt Progress */
+      stt_progress: number | null
+      /** Ready */
+      ready: boolean
+      /** Seen */
+      seen: boolean
     }
     /** SourceContentOut */
     SourceContentOut: {
@@ -6534,6 +6629,77 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  status_api_v1_setup_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['SetupOut']
+        }
+      }
+    }
+  }
+  pull_api_v1_setup_models__name__pull_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        name: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['SetupOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  seen_api_v1_setup_seen_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['SetupOut']
         }
       }
     }

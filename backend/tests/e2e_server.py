@@ -16,7 +16,7 @@ from app.llm import claude_code
 from app.llm.base import ChatRequest, ChatResult, LoadedModel, RuntimeInfo
 from app.rag import index
 from app.resources import manager
-from app.services import engine, llm
+from app.services import engine, llm, setup
 from tests.conftest import MemoryKeyring
 from tests.test_chat import FakeChat
 from tests.test_exams import FakeExamLLM
@@ -73,6 +73,9 @@ def run() -> None:
     # de este mismo Mac y nada se abre en la Wi-Fi real.
     room.manager = room.Manager(resolve_ip=lambda: "127.0.0.1")
     room.manager.find_cloudflared = fake_cloudflared  # nada sale a Cloudflare
+    # El asistente de primera vez no se abre solo en las pruebas (se prueba entrando desde Ajustes).
+    real_status = setup.status
+    setup.status = lambda db, data_dir: {**real_status(db, data_dir), "seen": True}
     main.main()
 
 

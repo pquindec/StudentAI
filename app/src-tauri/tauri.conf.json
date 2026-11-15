@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "AI Study Assistant",
-  "version": "0.1.0",
+  "version": "0.9.5",
   "identifier": "com.aistudyassistant.desktop",
   "build": {
     "frontendDist": "../dist",
@@ -49,6 +49,14 @@
     ],
     "macOS": {
       "minimumSystemVersion": "14.0"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVCMjUyNTBFQzdCODBENkQKUldSdERiakhEaVVsVzd6VlphUEhIc1pEWENPWSsyalBsck4va1FsUjJOVEdyZ3JiTCtNZEI4SzMK",
+      "endpoints": [
+        "https://github.com/pquindec/StudentAI/releases/latest/download/latest.json"
+      ]
     }
   }
 }

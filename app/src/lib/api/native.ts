@@ -45,6 +45,18 @@ export interface Recoverable {
   duration_ms: number
 }
 
+export interface UpdateInfo {
+  current: string
+  version: string
+  notes: string | null
+  date: string | null
+}
+
+export interface UpdateProgress {
+  downloaded: number
+  total: number | null
+}
+
 export interface Native {
   devices(): Promise<InputDevice[]>
   status(): Promise<RecordingStatus>
@@ -59,6 +71,13 @@ export interface Native {
   saveText(defaultName: string, content: string): Promise<string | null>
   /** URL reproducible para un archivo local permitido (solo audios normalizados). */
   mediaUrl(path: string): Promise<string>
+  /** Consulta GitHub (solo cuando el usuario lo pide). null si ya está al día. */
+  checkUpdate(): Promise<UpdateInfo | null>
+  /** Descarga, verifica la firma, instala y reinicia la app. */
+  installUpdate(): Promise<void>
+  onUpdateProgress(cb: (p: UpdateProgress) => void): Promise<() => void>
+  /** Abre ollama.com/download/mac en el navegador (URL fija en Rust). */
+  openOllamaDownload(): Promise<void>
 }
 
 type Invoke = (cmd: string, args?: Record<string, unknown>) => Promise<unknown>
@@ -87,6 +106,17 @@ export function desktopNative(invoke: Invoke): Native {
     mediaUrl: async (path) => {
       const { convertFileSrc } = await import('@tauri-apps/api/core')
       return convertFileSrc(path)
+    },
+    checkUpdate: async () => (await invoke('check_update')) as UpdateInfo | null,
+    installUpdate: async () => {
+      await invoke('install_update')
+    },
+    openOllamaDownload: async () => {
+      await invoke('open_ollama_download')
+    },
+    onUpdateProgress: async (cb) => {
+      const { listen } = await import('@tauri-apps/api/event')
+      return listen<UpdateProgress>('updater://progress', (e) => cb(e.payload))
     },
   }
 }

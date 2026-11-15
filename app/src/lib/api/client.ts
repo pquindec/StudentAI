@@ -20,6 +20,8 @@ export type SourceContent = S['SourceContentOut']
 export type TextSourceIn = S['TextSourceIn']
 export type Job = S['JobOut']
 export type SttStatus = S['SttStatusOut']
+export type SetupStatus = S['SetupOut']
+export type SetupModel = S['SetupModelOut']
 export type SttModel = S['ModelOut']
 export type SttLanguage = SttStatus['language']
 export type ExportFile = S['ExportOut']
@@ -184,6 +186,15 @@ export class ApiClient {
   }
 
   // --- Transcripción
+  setupStatus(): Promise<SetupStatus> {
+    return this.call('GET', '/api/v1/setup')
+  }
+  pullModel(name: string): Promise<SetupStatus> {
+    return this.call('POST', `/api/v1/setup/models/${id(name)}/pull`)
+  }
+  setupSeen(): Promise<SetupStatus> {
+    return this.call('POST', '/api/v1/setup/seen')
+  }
   sttStatus(): Promise<SttStatus> {
     return this.call('GET', '/api/v1/stt')
   }

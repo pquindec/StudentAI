@@ -4,6 +4,8 @@ import { api, type CloudSettingsIn, type CloudStatus, type CloudTask } from '../
 import { formatDate } from '../lib/format'
 import { errorMessage, useQuery } from '../lib/useQuery'
 import { Button, Card, ErrorText, Field, inputClass, Loading, PageHeader } from '../components/ui'
+import { UpdatesPanel } from '../components/Updates'
+import { useNavigate } from '../lib/nav'
 
 const TASKS: CloudTask[] = ['chat', 'docs', 'generate', 'review']
 
@@ -11,8 +13,23 @@ export function Settings() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-10 py-10">
       <PageHeader title={es.cloud.title} subtitle={es.cloud.subtitle} />
+      <SetupLink />
       <CloudPanel />
+      <UpdatesPanel />
     </div>
+  )
+}
+
+function SetupLink() {
+  const navigate = useNavigate()
+  return (
+    <Card className="flex flex-wrap items-center gap-3">
+      <div className="min-w-0 flex-1">
+        <h2 className="font-medium">{es.setup.open}</h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{es.setup.openHint}</p>
+      </div>
+      <Button onClick={() => navigate({ name: 'setup' })}>{es.setup.open}</Button>
+    </Card>
   )
 }
 

@@ -15,6 +15,7 @@ export type Route =
   | { name: 'review'; subjectId?: string; deckId?: string; back?: Route }
   | { name: 'import'; subjectId?: string; unitId?: string }
   | { name: 'library'; subjectId?: string; unitId?: string }
+  | { name: 'setup' }
 
 export const NavContext = createContext<(r: Route) => void>(() => {})
 
@@ -28,5 +29,6 @@ export function sectionOf(r: Route): Section {
     return 'exams'
   if (r.name === 'deck' || r.name === 'review') return 'flashcards'
   if (r.name === 'document') return r.kind === 'notes' ? 'notes' : 'summaries'
+  if (r.name === 'setup') return 'settings'
   return r.name
 }

@@ -106,7 +106,7 @@ Pediste que cuestionara el stack donde tuviera sentido. Mantengo todas las tecno
 ### ADR-012 · Examen en vivo en la red local del aula (propuesto 2026-11-07, Fase 9.5)
 **Contexto:** el usuario quiere compartir un examen en clase (Wi-Fi de la universidad, 15–20 personas, práctica y con nota): QR → nombre → sala de espera → empieza cuando él lo indica desde la app.
 **Decisión:**
-1. **Red local, sin nube.** Un servidor de sala separado de la API principal escucha en la IP de la Wi-Fi solo mientras hay una sala abierta y solo expone las rutas del participante. La API principal sigue en el Unix socket (ADR-002). Se descartan por ahora el túnel (los datos pasarían por un tercero) y un servidor en la nube.
+1. **Red local, sin nube.** Un servidor de sala separado de la API principal escucha en la IP de la Wi-Fi solo mientras hay una sala abierta y solo expone las rutas del participante. La API principal sigue en el Unix socket (ADR-002). Se descarta un servidor en la nube. **Actualización 2026-11-10:** la Wi-Fi de la universidad aísla los dispositivos, así que se añade como opción el acceso por internet con un túnel rápido de Cloudflare (`cloudflared`, instalado aparte con Homebrew), solo con consentimiento en cada activación (T26).
 2. **La lógica vive en el backend** (servicio de sesiones en vivo reutilizando exámenes, intentos y corrección). La app (tú) usa la API de siempre; los teléfonos, una página web ligera servida por la sala.
 3. **Tiempo real por *polling* corto** (elegido al implementar: el teléfono consulta cada 2–3 s y la app cada 1,5 s; con 20 dispositivos es poca carga, sobrevive mejor a bloqueos del teléfono y a proxies que SSE, y simplifica el servidor). El reloj del examen es el del Mac. El **modo concurso** (2026-11-09) usa el mismo servidor: el avance de las preguntas lo calcula el backend a partir de la hora (`services/quiz.py::tick`, llamado en cada consulta), y teléfonos y app consultan cada segundo mientras está en marcha.
 4. **Las respuestas correctas no salen del Mac** hasta publicar resultados; la corrección siempre es en el servidor.
@@ -498,5 +498,7 @@ Ver **`TASKS.md`**: fases 0.5 a 10 con entregables y criterios de aceptación.
 **Cerradas (2026-11-03):** arquitectura aprobada (ADR-001…008); Fase 0.5 ejecutada; FSRS (ADR-011); "Curso" = unidad dentro de la asignatura (§5.1); uso personal con un posible modo web futuro para compañeros (ADR-009); interfaz en español (ADR-010).
 
 **Consecuencia del uso personal:** no hace falta firma ni notarización de Apple en la Fase 10 (basta una firma *ad-hoc* para tu Mac). Las restricciones de licencias (ADR-007) se mantienen por si se ofrece a compañeros.
+
+**Fase 10 (2026-11-10, decidido con el usuario):** FFmpeg propio compilado como LGPL (el de Homebrew es GPL) y whisper.cpp estático, ambos dentro del `.app` (`Resources/bin`, primero en el PATH del backend); `cloudflared` **no** se incluye (se instala aparte con Homebrew); actualizador de Tauri con versiones firmadas en GitHub Releases, consultado solo a petición del usuario; asistente de configuración la primera vez (Ollama sigue siendo la app oficial, instalada por el usuario).
 
 **Pendientes:** ninguna que bloquee la Fase 1.

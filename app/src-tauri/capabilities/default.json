@@ -19,6 +19,9 @@
     "allow-stop-recording",
     "allow-list-recoverable-recordings",
     "allow-recover-recording",
-    "allow-discard-recording"
+    "allow-discard-recording",
+    "allow-open-ollama-download",
+    "allow-check-update",
+    "allow-install-update"
   ]
 }

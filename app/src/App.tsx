@@ -1,9 +1,10 @@
 import { CloudConsentProvider } from './components/CloudConsent'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { RecordingBar } from './components/RecordingBar'
 import { RecordingProvider } from './components/RecordingProvider'
 import { RecoveryDialog } from './components/RecoveryDialog'
 import { Sidebar } from './components/Sidebar'
+import { api } from './lib/api'
 import { useBackendStatus } from './lib/backendStatus'
 import { NavContext, type Route, sectionOf } from './lib/nav'
 import { Assistant } from './pages/Assistant'
@@ -22,6 +23,7 @@ import { LiveRoom } from './pages/LiveRoom'
 import { Recordings } from './pages/Recordings'
 import { Review } from './pages/Review'
 import { Settings } from './pages/Settings'
+import { Setup } from './pages/Setup'
 import { SourceDetail } from './pages/SourceDetail'
 import { Stats } from './pages/Stats'
 import { SubjectDetail } from './pages/SubjectDetail'
@@ -92,6 +94,8 @@ function Page({ route, status }: { route: Route; status: ReturnType<typeof useBa
       return <Stats />
     case 'settings':
       return <Settings />
+    case 'setup':
+      return <Setup />
     case 'notes':
     case 'summaries':
       return <Documents key={route.name} kind={route.name === 'notes' ? 'notes' : 'summary'} />
@@ -102,6 +106,16 @@ export default function App() {
   const [route, setRoute] = useState<Route>({ name: 'dashboard' })
   const status = useBackendStatus()
   const ready = status.state === 'ready'
+  // Primera vez en este Mac: si falta algo (Ollama, modelos, transcripción), el asistente.
+  useEffect(() => {
+    if (!ready) return
+    api
+      .setupStatus()
+      .then((s) => {
+        if (!s.seen && !s.ready) setRoute({ name: 'setup' })
+      })
+      .catch(() => {}) // informativo: la app funciona igual sin el asistente
+  }, [ready])
 
   return (
     <NavContext.Provider value={setRoute}>

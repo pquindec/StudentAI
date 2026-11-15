@@ -63,6 +63,20 @@ fn new_token() -> std::io::Result<String> {
     Ok(buf.iter().map(|b| format!("{b:02x}")).collect())
 }
 
+const SYSTEM_PATH: &str = "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin";
+
+/// PATH del backend. Empaquetado, primero las herramientas incluidas en la app (FFmpeg LGPL y
+/// whisper.cpp, `scripts/build-native-tools.sh`); Homebrew queda detrás (p. ej. `cloudflared`).
+fn backend_path(app: &AppHandle) -> String {
+    if cfg!(debug_assertions) {
+        return SYSTEM_PATH.to_string();
+    }
+    match app.path().resource_dir() {
+        Ok(res) => format!("{}:{SYSTEM_PATH}", res.join("bin").display()),
+        Err(_) => SYSTEM_PATH.to_string(),
+    }
+}
+
 /// Cómo lanzar el backend: en desarrollo, el venv de `backend/`; empaquetado, el Python
 /// embebido en los recursos de la app.
 fn backend_command(app: &AppHandle) -> Result<Command, String> {
@@ -115,7 +129,7 @@ pub fn start(app: &AppHandle) -> Result<(), String> {
         .arg("--socket")
         .arg(&socket)
         .env_clear()
-        .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin")
+        .env("PATH", backend_path(app))
         .env("HOME", std::env::var("HOME").unwrap_or_default())
         .env("LANG", "es_ES.UTF-8")
         .stdin(Stdio::piped())

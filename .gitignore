@@ -25,3 +25,9 @@ bench/results/whisper_*.json
 # Sistema
 .DS_Store
 *.log
+
+# Fase 10: código fuente y binarios de FFmpeg/whisper.cpp (scripts/build-native-tools.sh)
+build/
+app/src-tauri/resources/bin/
+dist/
+app/src-tauri/resources/licenses/

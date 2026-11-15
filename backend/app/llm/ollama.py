@@ -137,6 +137,32 @@ class OllamaProvider:
             duration_ms=int((time.monotonic() - start) * 1000),
         )
 
+    def pull(
+        self,
+        model: str,
+        on_progress: Callable[[float], None],
+        cancelled: Callable[[], bool],
+    ) -> None:
+        """Descarga un modelo (lo hace Ollama desde su registro; la app solo lo pide y sigue el
+        avance). Cada línea es un JSON con `status`, y `completed`/`total` mientras descarga."""
+        with self._open("/api/pull", {"model": model, "stream": True}, timeout=600) as resp:
+            for raw in resp:
+                if cancelled():
+                    raise LLMCancelled
+                try:
+                    line = json.loads(raw)
+                except ValueError:
+                    continue
+                if line.get("error"):
+                    raise LLMError("pull_failed", f"Ollama no pudo descargar {model}")
+                total, done = line.get("total"), line.get("completed")
+                if total and done is not None:
+                    on_progress(min(1.0, done / total))
+                if line.get("status") == "success":
+                    on_progress(1.0)
+                    return
+        raise LLMError("pull_failed", f"La descarga de {model} se cortó. Reinténtala.")
+
     def embed(self, model: str, texts: list[str]) -> list[list[float]]:
         body = {"model": model, "input": texts, "keep_alive": "2m", "truncate": True}
         with self._open("/api/embed", body, timeout=120) as resp:

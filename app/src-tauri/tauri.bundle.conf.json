@@ -1,10 +1,18 @@
 {
   "bundle": {
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "createUpdaterArtifacts": true,
     "resources": {
-      "resources/backend-runtime/": "backend-runtime/"
+      "resources/backend-runtime/": "backend-runtime/",
+      "resources/bin/": "bin/",
+      "resources/licenses/": "licenses/"
     },
     "macOS": {
-      "signingIdentity": "-"
+      "signingIdentity": "-",
+      "entitlements": "Entitlements.plist"
     }
   }
 }

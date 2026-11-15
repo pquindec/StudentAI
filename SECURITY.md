@@ -63,8 +63,16 @@ Amenazas y riesgos: `THREAT_MODEL.md`. Este archivo lista **solo lo que está im
 
 Informe completo de la Fase 9 (SAST, SCA, DAST, fuzzing, prompt injection, rendimiento): `QA_REPORT.md`.
 
-## Pendiente (fases siguientes)
-Firma y notarización del `.app` (Fase 10).
+## Empaquetado y actualizaciones (Fase 10)
+| Medida | Dónde | Comprobación |
+|---|---|---|
+| Actualizaciones firmadas (minisign/Ed25519): la clave privada nunca entra en el repositorio (`~/.tauri/`, 0600); la app solo instala archivos firmados con su clave pública | `tauri.conf.json` (`plugins.updater`), `src/updater.rs` | `scripts/smoke-bundle.py` (firma válida; un archivo alterado se rechaza) |
+| Sin consultas automáticas: GitHub solo se contacta al pulsar «Buscar actualizaciones» | `components/Updates.tsx` | revisión |
+| FFmpeg y whisper.cpp compilados desde el código fuente oficial verificado con SHA-256; FFmpeg LGPL sin red (`--disable-network`) ni bibliotecas externas; solo enlazan bibliotecas del sistema | `scripts/build-native-tools.sh` | el script falla si no; `smoke-bundle.py` |
+| El backend empaquetado arranca con un entorno limpio (`env_clear`) y el PATH de la app primero (sus propias herramientas antes que Homebrew) | `src/backend.rs` | `smoke-bundle.py` |
+| El asistente solo descarga modelos del catálogo (nunca un nombre arbitrario); el botón de Ollama abre una URL fija en Rust | `services/setup.py`, `lib.rs::open_ollama_download` | `test_setup.py` |
+| Runtime reforzado con un único permiso: micrófono (`com.apple.security.device.audio-input`), con su texto de uso | `Entitlements.plist`, `Info.plist` | `smoke-bundle.py` |
+| Firma *ad hoc*, sin notarización (uso personal; ARCHITECTURE §15). Descargada de internet, macOS pide «Abrir igualmente» la primera vez | `tauri.bundle.conf.json` | `codesign --verify --deep --strict` en `smoke-bundle.py` |
 
 ## Reportar un problema
 Proyecto personal: abre una nota en `TASKS.md` con la etiqueta `[SEGURIDAD]`.

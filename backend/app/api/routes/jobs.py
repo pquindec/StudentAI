@@ -28,7 +28,7 @@ class JobOut(BaseModel):
 
 
 # Trabajos del sistema, sin propietario (p. ej. descargar un modelo de whisper).
-SYSTEM_TYPES = ("download_model",)
+SYSTEM_TYPES = ("download_model", "pull_model")
 
 # Propietario de cada trabajo, deducido de lo que procesa: muchos trabajos no tienen `source_id`
 # (apuntes, mazos, exámenes, correcciones, respuestas del asistente, indexado) y antes se veían

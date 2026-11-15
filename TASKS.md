@@ -18,8 +18,8 @@
 | 7 — Flashcards y seguimiento | ✅ Aprobada por el usuario (2026-11-06) — en transcripciones 30 % de tarjetas dudosas: limitación aceptada, a mejorar en la Fase 8 con Claude (ver BENCHMARKS §8) |
 | 8 — Cloud y optimización | ✅ Aprobada por el usuario (2026-11-06) |
 | 9 — QA y seguridad | ✅ Aprobada por el usuario (2026-11-07) |
-| 9.5 — Examen en vivo en el aula | 🔄 En curso (aprobada para empezar el 2026-11-07) |
-| 10 — Empaquetado | ⏳ No iniciada |
+| 9.5 — Examen en vivo en el aula | ✅ Aprobada por el usuario (2026-11-10) |
+| 10 — Empaquetado | ✅ Aprobada por el usuario (2026-11-15) |
 
 ### Ajustes tras la prueba del usuario (2026-11-05)
 - [x] Copiar texto en resúmenes, apuntes y asistente; resúmenes proporcionales al material (0.6.1)
@@ -163,7 +163,7 @@ Contexto: en el aula, con la Wi-Fi de la universidad, 15–20 personas, para **p
 - [x] El Mac no se suspende mientras la sala está abierta
 - [x] Puerto 80 por defecto (el que menos redes filtran; 2026-11-10, la página no abría en la Wi-Fi de la universidad con 8765). Solo atiende lo que llega por la IP de la Wi-Fi; si no se puede, 8765. **Resultado 2026-11-10:** tampoco abre con el 80. El teléfono da `ERR_ADDRESS_UNREACHABLE` y no llega ninguna conexión al Mac: la Wi-Fi de la universidad aísla a los dispositivos (no era el puerto). Decidir alternativa (usuario)
 - [x] **Acceso por internet con Cloudflare** (elegido por el usuario el 2026-11-10 tras probar un túnel manual que funcionó en la universidad): botón «Compartir por internet» en la sala, con aviso de consentimiento cada vez; el QR y el enlace pasan a `https://….trycloudflare.com`; se cierra al cerrar la sala o la app. Límites por IP real del teléfono a través del túnel
-- [ ] Probar el botón en el aula con varios teléfonos (usuario). Decidir si `cloudflared` se incluye en el `.dmg` o se sigue instalando aparte (`brew install cloudflared`)
+- [x] Probado en la universidad: funciona (usuario, 2026-11-10). Decidido (usuario, 2026-11-10): `cloudflared` **no** va en el `.dmg`; se instala aparte con `brew install cloudflared`
 
 **2. En la app (tú)**
 - [x] Botón «Compartir en vivo» en un examen: modo **Práctica** o **Con nota**
@@ -194,8 +194,11 @@ Contexto: en el aula, con la Wi-Fi de la universidad, 15–20 personas, para **p
 **Estado del criterio (2026-11-07):** 20 teléfonos simulados a la vez por HTTP contra el servidor real ✓ (`test_twenty_phones_at_once`); E2E con la app real y 3 navegadores móviles (iPhone/WebKit y Android/Pixel) ✓: entrar, admitir, iniciar, responder, recargar y recuperar respuestas, entregar, corregir, publicar y cerrar. Sin cubrir en el E2E: exportar CSV (probado en unidad) y un corte real de Wi-Fi. **Pendiente: prueba real en el aula.**
 
 ## Fase 10 — Empaquetado
-- [ ] `.app` + `.dmg`, Python embebido, binarios de ffmpeg (LGPL) y whisper incluidos
-- [ ] Firma y notarización (requiere Apple Developer ID)
-- [ ] Actualizador de Tauri (opcional)
-- [ ] Prueba de instalación limpia en un usuario de macOS nuevo
+- [x] `.app` + `.dmg`, Python embebido, binarios de ffmpeg (LGPL) y whisper incluidos (`scripts/build-release.sh`, `scripts/build-native-tools.sh`). Decidido con el usuario (2026-11-10): FFmpeg LGPL propio; `cloudflared` aparte con Homebrew
+- [x] Firma: *ad hoc* (uso personal, ARCHITECTURE §15). Notarización: no (requeriría Apple Developer ID)
+- [x] Actualizador de Tauri (el usuario lo quiso, 2026-11-10): versiones firmadas en GitHub Releases, solo a petición («Buscar actualizaciones»); clave privada en `~/.tauri/`
+- [x] Asistente de configuración la primera vez: Ollama (descarga oficial), modelos de Ollama con progreso, FFmpeg/whisper y modelo de transcripción
+- [x] Versión única en los manifiestos (`scripts/set-version.sh`); prueba de humo del paquete como en un Mac limpio (`scripts/smoke-bundle.py`, 20/20)
+- [x] Prueba de instalación limpia en un usuario de macOS nuevo. **1.ª prueba (2026-11-11):** instala y arranca, pero el micrófono no pedía permiso → corregido (falta el entitlement de audio con el runtime reforzado). **2.ª prueba (usuario):** instala, abre el asistente, graba y transcribe ✓
+- [ ] Publicar en GitHub Releases: **no por ahora** (decidido por el usuario, 2026-11-15; uso personal). Antes de publicar: quitar las rutas con el nombre de usuario del Mac que quedan al compilar y probar una actualización real de punta a punta
 - **Criterio de aceptación:** se instala y funciona en un Mac Apple Silicon limpio, con Ollama instalado mediante el asistente.

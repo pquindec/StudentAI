@@ -1,6 +1,21 @@
 # Changelog
 
-## [Sin publicar] — Fase 9.5: examen en vivo en el aula (en curso)
+## [Sin publicar] — Fase 10: empaquetado (aprobada 2026-11-15; versión no publicada)
+### Añadido
+- **App instalable:** `scripts/build-release.sh` genera el `.dmg`, el `.app` y el archivo de actualización firmado en `dist/<versión>/`. Firma ad hoc (uso personal, sin Apple Developer ID).
+- **FFmpeg y whisper.cpp incluidos en la app** (`scripts/build-native-tools.sh`): ya no hace falta Homebrew para transcribir.
+  - FFmpeg 9.0.2 compilado como **LGPL** (sin componentes GPL ni nonfree), solo para leer audio y vídeo y escribir WAV. Probado con aiff, wav, m4a, mp3, ogg, webm, flac y mp4 con vídeo.
+  - whisper.cpp 1.9.5 estático con Metal: misma transcripción que el de Homebrew y algo más rápido (7,6 s frente a 8,0 s para 4,4 min de audio).
+  - Código fuente verificado con el SHA-256 que fija Homebrew. Textos de licencia dentro del `.app` (`Resources/licenses`). Solo enlazan bibliotecas del sistema.
+- **Asistente de configuración** (primera vez, o desde Configuración): comprueba Ollama (botón a su descarga oficial), descarga los modelos de Ollama con progreso y reintento, y comprueba FFmpeg, whisper y el modelo de transcripción. Endpoints `GET /setup`, `POST /setup/models/{name}/pull` (solo modelos del catálogo), `POST /setup/seen`.
+- **Actualizaciones** (Configuración → «Buscar actualizaciones»): solo se consulta GitHub al pulsar. Las versiones van firmadas (clave privada en `~/.tauri/`, fuera del repositorio) y el actualizador rechaza cualquier archivo con otra firma. `scripts/publish-release.sh` las publica en GitHub Releases (repositorio público).
+### Corregido
+- **El micrófono no funcionaba en la app instalada** (encontrado en la prueba con un usuario nuevo, 2026-11-11): la app se firma con el runtime reforzado y le faltaba el permiso `com.apple.security.device.audio-input`, así que macOS bloqueaba el micrófono sin preguntar ni mostrar la app en Ajustes. Añadido en `Entitlements.plist`; `smoke-bundle.py` lo comprueba.
+
+### Añadido (cont.)
+- `scripts/set-version.sh`: la misma versión en los 5 manifiestos. `scripts/smoke-bundle.py`: prueba de humo de la app empaquetada como en un Mac limpio.
+
+## [0.9.5] — 2026-11-10 · Fase 9.5: examen en vivo en el aula
 ### Añadido
 - **Modo concurso en la sala en vivo:** al compartir, elige «Concurso» y los segundos por pregunta.
   - **Ritmo:** todos ven la misma pregunta a la vez con cuenta atrás. Se cierra al acabar el tiempo o cuando han respondido todos los conectados, muestra la respuesta correcta y la clasificación 8 s y pasa sola a la siguiente («Pasar ya» para no esperar). Al final, podio con el ganador.

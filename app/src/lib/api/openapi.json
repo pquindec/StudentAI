@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AI Study Assistant API",
-    "version": "0.1.0"
+    "version": "0.9.5"
   },
   "paths": {
     "/api/v1/health": {
@@ -4180,6 +4180,85 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/setup": {
+      "get": {
+        "tags": ["setup"],
+        "summary": "Status",
+        "operationId": "status_api_v1_setup_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/setup/models/{name}/pull": {
+      "post": {
+        "tags": ["setup"],
+        "summary": "Pull",
+        "description": "Descarga pedida por el usuario: la hace Ollama desde su registro.",
+        "operationId": "pull_api_v1_setup_models__name__pull_post",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/setup/seen": {
+      "post": {
+        "tags": ["setup"],
+        "summary": "Seen",
+        "operationId": "seen_api_v1_setup_seen_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupOut"
                 }
               }
             }
@@ -8627,6 +8706,127 @@
         },
         "type": "object",
         "title": "SessionPatch"
+      },
+      "SetupModelOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": ["main", "embed", "light"],
+            "title": "Purpose"
+          },
+          "required": {
+            "type": "boolean",
+            "title": "Required"
+          },
+          "installed": {
+            "type": "boolean",
+            "title": "Installed"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progress"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": ["name", "purpose", "required", "installed", "progress", "error"],
+        "title": "SetupModelOut"
+      },
+      "SetupOut": {
+        "properties": {
+          "ollama_running": {
+            "type": "boolean",
+            "title": "Ollama Running"
+          },
+          "ollama_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ollama Version"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/SetupModelOut"
+            },
+            "type": "array",
+            "title": "Models"
+          },
+          "ffmpeg": {
+            "type": "boolean",
+            "title": "Ffmpeg"
+          },
+          "whisper": {
+            "type": "boolean",
+            "title": "Whisper"
+          },
+          "stt_ready": {
+            "type": "boolean",
+            "title": "Stt Ready"
+          },
+          "stt_model": {
+            "type": "string",
+            "title": "Stt Model"
+          },
+          "stt_progress": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stt Progress"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "seen": {
+            "type": "boolean",
+            "title": "Seen"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ollama_running",
+          "ollama_version",
+          "models",
+          "ffmpeg",
+          "whisper",
+          "stt_ready",
+          "stt_model",
+          "stt_progress",
+          "ready",
+          "seen"
+        ],
+        "title": "SetupOut"
       },
       "SourceContentOut": {
         "properties": {

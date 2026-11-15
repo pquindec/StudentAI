@@ -572,6 +572,56 @@ export const es = {
       model: (n: number) => `Pregunta ${n}: escribe la respuesta modelo.`,
     },
   },
+  setup: {
+    title: 'Preparar la app',
+    subtitle:
+      'Comprueba lo que necesita la IA local en este Mac. Una vez descargado, todo funciona sin internet.',
+    open: 'Asistente de configuración',
+    openHint: 'Comprueba Ollama, los modelos y la transcripción en este Mac.',
+    step: (n: number, total: number) => `Paso ${n} de ${total}`,
+    ollama: 'Ollama (motor de IA local)',
+    ollamaOk: (v: string) => `Ollama ${v} está en marcha.`,
+    ollamaMissing:
+      'Ollama es gratuito y hace funcionar la IA en tu Mac. Descárgalo desde su web oficial, instálalo, ábrelo y vuelve aquí.',
+    ollamaDownload: 'Descargar Ollama',
+    recheck: 'Comprobar de nuevo',
+    models: 'Modelos de IA',
+    modelsHint:
+      'Los descarga Ollama desde su registro (varios GB): puede tardar. Puedes seguir usando la app mientras tanto.',
+    purpose: {
+      main: 'Apuntes, resúmenes, exámenes y asistente',
+      embed: 'Búsqueda en tus fuentes',
+      light: 'Opcional: más ligero, para cuando hay poca memoria',
+    },
+    download: 'Descargar',
+    downloading: (p: number) => `Descargando… ${Math.round(p * 100)} %`,
+    installed: 'Instalado',
+    needsOllama: 'Primero abre Ollama.',
+    stt: 'Transcripción de clases',
+    tools: 'FFmpeg y whisper.cpp',
+    toolsOk: 'Incluidos en la app.',
+    toolsMissing:
+      'No se encuentran. En la app instalada vienen incluidos; en desarrollo: brew install ffmpeg whisper-cpp',
+    sttModel: 'Modelo de transcripción',
+    sttModelHint: 'Unos 575 MB (el recomendado); se descarga una vez desde Hugging Face.',
+    ready: 'Todo listo. Ya puedes usar la app.',
+    start: 'Empezar',
+    later: 'Seguir sin terminar',
+  },
+  updates: {
+    title: 'Actualizaciones',
+    installed: (v: string) => `Versión instalada: ${v}.`,
+    hint: 'La app solo consulta GitHub cuando pulsas el botón. Las versiones van firmadas: si la firma no coincide, no se instala.',
+    check: 'Buscar actualizaciones',
+    checking: 'Buscando…',
+    upToDate: (v: string) => `Tienes la última versión (${v}).`,
+    available: (v: string, current: string) =>
+      `Hay una versión nueva: ${v} (tienes la ${current}).`,
+    install: 'Instalar y reiniciar',
+    installing: 'Descargando…',
+    progress: (mb: number, total: number | null) =>
+      total ? `${mb.toFixed(1)} de ${(total / 1e6).toFixed(1)} MB` : `${mb.toFixed(1)} MB`,
+  },
   live: {
     share: 'Compartir en vivo',
     answerKey: 'Preguntas y respuestas',

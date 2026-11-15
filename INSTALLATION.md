@@ -33,12 +33,27 @@ Los modelos de whisper se descargan desde la app (Grabaciones › Transcripción
 
 La primera vez que grabes, macOS pedirá permiso para el micrófono (en desarrollo, para la Terminal que ejecuta `tauri dev`).
 
-## Construir el .app (prueba de empaquetado)
+## Generar la versión instalable (Fase 10)
+Requisitos extra para compilar: `brew install cmake` (whisper.cpp) y la clave de firma de las actualizaciones en `~/.tauri/ai-study-assistant.key` (se generó una vez con `npx tauri signer generate`; **guárdala en un lugar seguro**: sin ella no se pueden publicar más actualizaciones).
+
 ```bash
-scripts/build-backend-runtime.sh
-cd app && npm run tauri build -- --config src-tauri/tauri.bundle.conf.json
-# → app/src-tauri/target/release/bundle/macos/AI Study Assistant.app (~114 MB, firma ad-hoc)
+scripts/set-version.sh 1.0.0              # la misma versión en todos los manifiestos
+scripts/build-release.sh                  # → dist/<versión>/ (.dmg, .app.tar.gz + .sig, latest.json)
+uv run --no-project --with cryptography python3 scripts/smoke-bundle.py   # 20 comprobaciones
+scripts/publish-release.sh                # solo cuando quieras: lo sube a GitHub Releases (público)
 ```
+- `scripts/build-native-tools.sh` (lo llama `build-release.sh` la primera vez; `REBUILD_NATIVE=1` para forzarlo) compila FFmpeg LGPL y whisper.cpp y los deja en `app/src-tauri/resources/bin/`.
+- La app va firmada *ad hoc* (uso personal, sin Apple Developer ID). Pesa ~223 MB instalada y el `.dmg` ~86 MB.
+
+## Instalar en un Mac (también en uno limpio)
+1. Abre el `.dmg` y arrastra **AI Study Assistant** a **Aplicaciones**.
+2. Si el `.dmg` se descargó de internet (GitHub), macOS lo bloquea la primera vez porque no está notarizado: intenta abrir la app, ve a **Ajustes del Sistema › Privacidad y seguridad** y pulsa **Abrir igualmente**. Generada en tu propio Mac no hace falta.
+3. La primera vez se abre el **asistente de configuración**: instala la app oficial de Ollama (botón «Descargar Ollama»), ábrela, y descarga desde el asistente los modelos de IA y el de transcripción. FFmpeg y whisper ya vienen dentro de la app.
+4. Opcional: `brew install cloudflared` para compartir la sala en vivo por internet.
+
+Las actualizaciones siguientes se instalan desde **Configuración › Buscar actualizaciones**.
+
+**Prueba en un usuario de macOS nuevo** (criterio de aceptación de la Fase 10): Ajustes del Sistema › Usuarios y grupos › Añadir usuario; inicia sesión con él, instala desde el `.dmg` y recorre el asistente. Ese usuario no tiene Homebrew ni nada de desarrollo en su PATH.
 
 ## Desinstalar datos
 Borra `~/Library/Application Support/com.aistudyassistant.desktop/` y `~/Library/Logs/com.aistudyassistant.desktop/`.

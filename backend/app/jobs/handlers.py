@@ -278,6 +278,25 @@ def download_model(ctx: JobContext) -> None:
     transcription.enqueue_waiting(ctx.db, ctx.data_dir)
 
 
+def pull_model(ctx: JobContext) -> None:
+    """Descarga un modelo de Ollama pedido desde el asistente de configuración."""
+    from app.services import setup
+
+    name = str(payload(ctx.job).get("model"))
+    if name not in setup.OLLAMA_MODELS:
+        raise JobFailed("unknown_model", "Modelo desconocido")
+    p = llm_svc.provider()
+    pull = getattr(p, "pull", None)
+    if pull is None:
+        raise JobFailed("pull_unsupported", "Este proveedor no descarga modelos")
+    try:
+        pull(name, lambda f: ctx.report(f, "Descargando modelo"), ctx.cancelled)
+    except LLMCancelled as e:
+        raise audio.Cancelled from e
+    except LLMError as e:
+        raise JobFailed(e.code, e.message) from e
+
+
 def generate_doc(ctx: JobContext) -> None:
     """Apuntes o resumen con map-reduce; el avance por bloque queda en el checkpoint."""
     doc_id = str(payload(ctx.job).get("doc_id"))
@@ -694,6 +713,7 @@ HANDLERS: dict[str, Callable[[JobContext], None]] = {
     "prepare_audio": prepare_audio,
     "transcribe": transcribe,
     "download_model": download_model,
+    "pull_model": pull_model,
 }
 
 
