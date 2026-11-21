@@ -1,0 +1,35 @@
+Copyright (c) 2026 Paúl André Quinde Cruz. Todos los derechos reservados.
+
+StudentAI (AI Study Assistant) es propiedad de Paúl André Quinde Cruz.
+
+Este repositorio se publica únicamente para su consulta. No se concede ninguna
+licencia para usar, copiar, modificar, fusionar, publicar, distribuir,
+sublicenciar, vender ni explotar comercialmente este software, ni su
+documentación, en todo o en parte, sin la autorización previa y por escrito del
+autor. Ver el repositorio y hacer un fork dentro de GitHub se rige únicamente
+por las Condiciones de servicio de GitHub.
+
+Desarrollo asistido por IA: StudentAI ha sido diseñado y dirigido por
+Paúl André Quinde Cruz, que definió el producto, las fases y las decisiones de
+arquitectura y revisó y validó cada entrega. Gran parte del código se escribió
+con Claude Code (Anthropic) bajo su dirección.
+
+Componentes de terceros: las bibliotecas y herramientas de las que depende el
+proyecto (por ejemplo, FFmpeg con licencia LGPL y whisper.cpp con licencia MIT,
+además de las dependencias declaradas en package-lock.json, uv.lock y
+Cargo.lock) se rigen por sus propias licencias, que no se ven afectadas por
+este aviso.
+
+EL SOFTWARE SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO.
+
+Para solicitar permisos o licencias de uso, contacta con el autor a través de
+https://www.linkedin.com/in/paulquinde
+
+---
+
+English summary: Copyright (c) 2026 Paúl André Quinde Cruz. All rights
+reserved. Source code is published for viewing only; no license is granted to
+use, copy, modify, distribute or commercially exploit it without the author's
+prior written permission. Designed and directed by the author and developed
+largely with Claude Code (Anthropic). Third-party components remain under
+their own licenses.
