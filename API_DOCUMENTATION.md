@@ -91,6 +91,16 @@ Formato único:
 | POST | `/api/v1/cloud/consents` | Mismo cuerpo + `mode: once\|session` → 201 `{id, mode}`. 409 `cloud_unavailable` o `nothing_to_send` |
 | DELETE | `/api/v1/cloud/consents` · `/api/v1/cloud/consents/{id}` | Revoca los consentimientos de sesión / uno concreto |
 | GET | `/api/v1/cloud/requests` | Registro de envíos (`?limit=1..500`): tarea, vía, modelo, estado ok/failed/blocked, caracteres, tokens, coste, error. Sin contenido |
+| GET/POST | `/api/v1/languages/sessions` | Idiomas (Fase 11). Lista con `messages`, `corrections` y `preview` / crea `{level: A2\|B1\|B2\|C1, topic: day\|university\|work\|free\|interview\|restaurant\|travel, title}` → 201 con el saludo del tutor |
+| GET/DELETE | `/api/v1/languages/sessions/{id}` | Conversación con `turns` (`role` user/tutor, `text`, `corrected`, `natural`, `corrections[{original, corrected, explanation, kind, dismissed}]`) y `summary` (`messages`, `words`, `corrections`, `by_kind`, `turns_with_errors`) / la borra (sus tarjetas se conservan) |
+| POST | `/api/v1/languages/sessions/{id}/messages` | `{text ≤ 2000}`: corrige y responde **en la misma petición** (dos llamadas locales en paralelo, 4-6 s). 409 `session_ended`, `busy` (transcripción de clase en marcha), `llm_unavailable`, `model_missing`, `no_memory`, `bad_output`. Si falla, no se guarda nada |
+| POST | `/api/v1/languages/sessions/{id}/finish` | Termina la conversación (ya no admite mensajes) |
+| PUT | `/api/v1/languages/turns/{id}/corrections/{index}` | `{dismissed}`: «No era un error» (no va a tarjetas ni cuenta en el resumen) |
+| POST | `/api/v1/languages/sessions/{id}/cards` | `{turn_ids?}` (vacío: todos los mensajes con errores) → `{created, skipped}`; la misma frase no se duplica |
+| GET | `/api/v1/languages/cards` · `/api/v1/languages/study` | Tarjetas de errores / siguiente tarjeta con intervalos (como `/study`; mismo límite de nuevas por día) |
+| PATCH/DELETE | `/api/v1/languages/cards/{id}` | `{suspended}` / borrar |
+| POST | `/api/v1/languages/cards/{id}/review` | `{rating 1..4, duration_ms}` (409 `suspended`) |
+| POST | `/api/v1/languages/transcribe` | `{clip: "clip-<uuid>.wav"}` de `<datos>/practice` → `{text}` en inglés; el clip se borra siempre. 400 `invalid_clip`, `clip_too_long`; 404; 409 `stt_missing`, `busy`; 422 errores de FFmpeg o whisper |
 | GET | `/api/v1/jobs` | Trabajos (`?active=true`) con progreso |
 | POST | `/api/v1/jobs/{id}/cancel` | Cancelar (inmediato si está en cola; cooperativo si está en curso) |
 
@@ -107,6 +117,9 @@ Errores de dominio frecuentes: `not_found`, `invalid_hierarchy`, `invalid_link`,
 
 ## Grabación (comandos Rust, solo escritorio)
 `list_input_devices`, `recording_status`, `start_recording({device_id?, target:{subject_id, title, unit_ids, session_ids}})`, `pause_recording({resume})`, `stop_recording` → `{recording_id, status, body, warning}`, `list_recoverable_recordings`, `recover_recording({id})`, `discard_recording({id})`, `save_text_file({defaultName, content})`. Evento `recording://status` (~7 por segundo) con estado, duración y nivel.
+
+## Idiomas (comandos Rust, solo escritorio, Fase 11)
+`start_clip({deviceId?})` (rechaza si hay una clase grabándose, y al revés), `clip_status` → `{active, elapsed_ms, level, heard, full, speaking, ended, no_speech, error}` (`full` a los 60 s; `speaking` ya se oyó voz; `ended` pausa de 2 s tras hablar → la app envía; `no_speech` nadie habló en 10 s), `stop_clip` → `{clip, duration_ms, heard}` (WAV 0600 en `<datos>/practice`, para `POST /languages/transcribe`), `cancel_clip`, `list_voices` → voces `en_*` de macOS (si `say -v ?` no responde en 6 s, las habituales), `speak({text, voice, rate})` (espera a que termine; `true` si se interrumpió), `stop_speaking`.
 
 Formato del texto transcrito: una línea por frase con marca `[mm:ss]` o `[h:mm:ss]`; una línea en blanco separa párrafos. `segments.start_ms/end_ms` salen de esas marcas.
 

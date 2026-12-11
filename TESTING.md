@@ -16,6 +16,7 @@ scripts/check.sh backend    # solo una parte (preferible tras cambios acotados)
 | Unitarias frontend | vitest | transportes Tauri/HTTP, errores, codificación de queries e IDs, importador, árbol de unidades, formatos |
 | Estático | ruff, mypy `--strict`, clippy `-D warnings`, oxlint, tsc, prettier | todo el código |
 | E2E | Playwright + WebKit (`app/e2e/`, `scripts/check.sh e2e`) | la UI real en Vite contra el backend real por su Unix socket, con modelos simulados: asignatura y texto, resumen con citas, asistente, mazo y repaso, examen, consentimiento de Claude |
+| Idiomas (F11) | pytest (`test_languages.py`), vitest (`languages.test.ts`), cargo test (`clip.rs`, `speech.rs`), Playwright (`e2e/languages.spec.ts`) | tutor simulado: corrección por mensaje, descarte de correcciones vacías, reintento, Ollama caído, inyección delimitada, tarjetas sin duplicar, FSRS, aislamiento por propietario, nombres de clip hostiles y borrado del clip; diferencias palabra a palabra; WAV 0600; lista de voces. Calidad con el modelo real: BENCHMARKS §11.3 |
 | Seguridad | pytest (`test_dast.py`, `test_injection.py`), `bench/fuzz_files.py`, `bench/bench_injection.py` | ver `QA_REPORT.md` |
 | IA | `bench/` + conjuntos de referencia | ver `BENCHMARKS.md` |
 

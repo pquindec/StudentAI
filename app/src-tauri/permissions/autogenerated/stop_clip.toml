@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-stop-clip"
+description = "Enables the stop_clip command without any pre-configured scope."
+commands.allow = ["stop_clip"]
+
+[[permission]]
+identifier = "deny-stop-clip"
+description = "Denies the stop_clip command without any pre-configured scope."
+commands.deny = ["stop_clip"]

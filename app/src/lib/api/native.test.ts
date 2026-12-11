@@ -17,6 +17,23 @@ describe('desktopNative', () => {
     expect(invoke.mock.calls[0][1].request.device_id).toBeNull()
   })
 
+  it('idiomas: clips de voz y voces de macOS con sus comandos', async () => {
+    const invoke = vi.fn().mockResolvedValue(false)
+    const n = desktopNative(invoke)
+    await n.startClip()
+    await n.stopClip()
+    await n.cancelClip()
+    await n.speak('Hello there', 'Samantha', 170)
+    await n.stopSpeaking()
+    expect(invoke.mock.calls).toEqual([
+      ['start_clip', { deviceId: null }],
+      ['stop_clip'],
+      ['cancel_clip'],
+      ['speak', { text: 'Hello there', voice: 'Samantha', rate: 170 }],
+      ['stop_speaking'],
+    ])
+  })
+
   it('pausa y reanuda con el mismo comando', async () => {
     const invoke = vi.fn().mockResolvedValue({})
     await desktopNative(invoke).pause(true)

@@ -159,3 +159,37 @@ Detalle en `QA_REPORT.md` §8; datos en `bench/results/scale_*.json`.
 | Embeddings | qwen3-embedding:0.6b | embeddinggemma | bge-m3 |
 | Recuperación | Híbrida BM25 + vectores (RRF) | — | Reranker (por ahora) |
 | Runtime | Ollama oficial ≥ 0.40.14 | — | Ollama de Homebrew (sin xgrammar) |
+
+## 11. Práctica de inglés: prueba previa (Fase 11, 2026-11-15)
+`bench/bench_english.py`, corpus `bench/corpus/en_errors.json`: 40 frases con un error típico de hispanohablantes y 12 correctas (incluidas informales: «kinda», «gonna»). Resultados en `bench/results/english_*.json`.
+
+| Prueba | Resultado |
+|---|---|
+| **whisper conserva el error** al transcribir (voz Samantha de macOS, large-v3-turbo, inglés) | **38/40**. «Arregla» «three times for week» → «per week» y «I eated» → «I ate». 0,66 s por frase |
+| **qwen3.5:9b corrige la frase** (salida estructurada) | **39/40** tras revisar a mano: el chequeo automático dio 38, pero «discussed about» → «talked about» es válida. **Una corrección errónea:** «borrow me» → «borrow from me» (su versión natural, «Could I borrow your pen?», sí era correcta) |
+| **Correcciones falsas** en frases correctas | **0/12** (no toca «kinda» ni «gonna») |
+| Tiempo por turno del modelo (corrección + respuesta) | mediana **3,45 s**, 96 tokens |
+
+**Hallazgos para el diseño:**
+- En 2 de 40 el modelo corrige la frase pero deja vacía la lista de errores, y en otra devuelve un «error» con el original igual a la corrección. La app calcula las diferencias entre lo que escribiste y la frase corregida (no se fía solo de la lista) y descarta las entradas vacías.
+- Algún cambio innecesario: «he was tired» → «he had been tired». Se muestra también la versión natural y se puede marcar una corrección como incorrecta.
+- La voz es sintética y clara. Con la voz real y el acento puede bajar el 38/40 de whisper: el texto se revisa antes de enviarlo.
+- **Ciclo estimado por turno:** ~0,7 s (whisper) + ~3,5 s (modelo) + la voz de macOS empieza al instante ≈ **4–5 s**.
+
+### 11.3 Tutor dentro de la app: historial y fallos encontrados (2026-11-15)
+Probado con el backend real y Ollama (carpeta de datos temporal) y con el corpus de §11. Resultados en `bench/results/english_llm_tutor_v2.json`.
+
+1. **Con el historial delante, el modelo «corrige» frases correctas.** Primera versión: una sola llamada con la conversación previa. En una conversación real, tras un mensaje con errores («Yesterday I **go** … I **have** two exams»), la frase correcta «The first exam was very difficult but I think I passed it» salió «corregida» a «The first exam **is** very difficult…» **4 de 4 veces**, aunque se reforzara el prompt. Sin historial, **4/4 bien**. Con los mensajes anteriores ya corregidos en el historial, seguía quitando «it» (4/4).
+   → **Dos llamadas en paralelo:** la corrección ve solo el mensaje y la respuesta ve la conversación.
+2. **Quitar `reply` y el encuadre de «compañero de conversación» empeora la corrección.** Una llamada de corrección «pura» bajó a 35/40: dejaba pasar «I have 25 years», «make my homework» y «sleep good». Con el encuadre de §11 detecta las 6 frases dudosas. La llamada de corrección usa ese prompt y su `reply` se descarta.
+3. **Atasco dentro de una cadena JSON.** Con «She has two childs.» el modelo escribía la explicación con comillas (`'child'`, `'s'`) y se quedaba dentro de la cadena hasta agotar los tokens (52 s y corte con 2.000; corte siempre con 600). La explicación ahora pide «» para citar palabras: **2-3 s, sin cortes**. El servicio reintenta una vez, con otra temperatura, si la salida se corta o no es válida.
+
+| Versión final (corrección sin historial) | Resultado |
+|---|---|
+| Corrige la frase | **38/40**, 39/40 a mano: «discussed about» → «talked about» es válida. Se le escapa «arrived to the office» |
+| Correcciones falsas | **0/12** |
+| Caso del historial («I think I passed it») | **4/4 bien** |
+| Cortes por longitud | **0** |
+| Tiempo de la corrección | mediana **4,1 s** |
+| Turno completo en la app (corrección y respuesta en paralelo) | **4-6 s** en una conversación real |
+

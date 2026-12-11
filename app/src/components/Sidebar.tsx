@@ -9,6 +9,7 @@ const GROUPS: Section[][] = [
   ['dashboard', 'subjects'],
   ['recordings', 'import', 'library'],
   ['notes', 'summaries', 'exams', 'flashcards', 'assistant'],
+  ['languages'],
   ['stats', 'settings'],
 ]
 

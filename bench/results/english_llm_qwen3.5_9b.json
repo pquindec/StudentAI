@@ -1,0 +1,818 @@
+{
+ "model": "qwen3.5:9b",
+ "errors_fixed": 38,
+ "errors_total": 40,
+ "flagged": 38,
+ "false_corrections": 0,
+ "correct_total": 12,
+ "seconds_median": 3.45,
+ "tokens_median": 96,
+ "rows": [
+  {
+   "text": "Yesterday I go to the university by bus.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "go",
+     "corrected": "went",
+     "explanation": "El verbo debe estar en pasado porque la acción ocurrió ayer.",
+     "kind": "verb_tense"
+    }
+   ],
+   "corrected": "Yesterday I went to the university by bus.",
+   "natural": "I went to university by bus yesterday.",
+   "reply": "That sounds like a nice way to get there. Did you have any interesting classes today?",
+   "seconds": 3.57
+  },
+  {
+   "text": "I have 25 years.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "I have 25 years.",
+     "corrected": "I am 25 years old.",
+     "explanation": "Para decir la edad en inglés, usamos 'to be' (am/is/are) en lugar de 'have'.",
+     "kind": "grammar"
+    },
+    {
+     "original": "I have 25 years.",
+     "corrected": "I am 25 years old.",
+     "explanation": "Es necesario añadir la palabra 'old' después del número para indicar la edad correctamente.",
+     "kind": "vocabulary"
+    }
+   ],
+   "corrected": "I am 25 years old.",
+   "natural": "I'm 25.",
+   "reply": "That's a great age! What are you studying at university?",
+   "seconds": 5.07
+  },
+  {
+   "text": "She don't like coffee.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "don't",
+     "corrected": "doesn't",
+     "explanation": "Con 'she' necesitas usar el auxiliar 'does', no 'do'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "She doesn't like coffee.",
+   "natural": "She doesn't like coffee.",
+   "reply": "That's interesting! Do you drink tea instead?",
+   "seconds": 2.86
+  },
+  {
+   "text": "I am agree with you.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "am agree",
+     "corrected": "agree",
+     "explanation": "El verbo 'to be' no se usa con el adjetivo 'agree'; simplemente di 'I agree'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I agree with you.",
+   "natural": "I agree with you.",
+   "reply": "That is great! What do you think about the new project we discussed?",
+   "seconds": 3.63
+  },
+  {
+   "text": "My sister is more tall than me.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "more tall",
+     "corrected": "taller",
+     "explanation": "Para comparar altura usamos el comparativo regular 'taller', no 'more tall'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "My sister is taller than me.",
+   "natural": "My sister is taller than I am.",
+   "reply": "That's interesting! How much taller is she? Do you think it makes a difference in your daily life?",
+   "seconds": 4.04
+  },
+  {
+   "text": "I didn't went to class today.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "didn't went",
+     "corrected": "didn't go",
+     "explanation": "Después de 'did not' (o contracciones como 'didn't'), el verbo siempre va en su forma base sin la terminación '-ed'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I didn't go to class today.",
+   "natural": "I didn't go to class today.",
+   "reply": "That is a bit unusual! Did you have an emergency, or were you just feeling tired?",
+   "seconds": 4.62
+  },
+  {
+   "text": "He works in a hospital since 2020.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "works",
+     "corrected": "has worked",
+     "explanation": "Usamos 'present perfect' con 'since' para acciones que empezaron en el pasado y continúan.",
+     "kind": "grammar"
+    },
+    {
+     "original": "in a hospital",
+     "corrected": "at a hospital",
+     "explanation": "Usamos la preposición 'at' para lugares de trabajo específicos.",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "He has worked at a hospital since 2020.",
+   "natural": "He's been working at a hospital since 2020.",
+   "reply": "That is great! Working in a hospital must be very busy. What kind of doctor or nurse do you work with?",
+   "seconds": 5.53
+  },
+  {
+   "text": "I need to make my homework.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "I need to do my homework.",
+   "natural": "I need to get my homework done.",
+   "reply": "That sounds like a busy day! What subject is your homework for?",
+   "seconds": 1.76
+  },
+  {
+   "text": "There is many people in the library.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "There is",
+     "corrected": "There are",
+     "explanation": "Usamos 'are' porque 'people' es plural.",
+     "kind": "grammar"
+    },
+    {
+     "original": "many",
+     "corrected": "a lot of / many",
+     "explanation": "'Many' es correcto pero suena más formal; 'a lot of' es muy común en conversaciones.",
+     "kind": "vocabulary"
+    }
+   ],
+   "corrected": "There are a lot of people in the library.",
+   "natural": "There are so many people in the library!",
+   "reply": "That sounds like a busy day! Did you find a good seat to study?",
+   "seconds": 4.81
+  },
+  {
+   "text": "I'm boring in my classes.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "boring",
+     "corrected": "bored",
+     "explanation": "Usamos 'bored' para describir cómo se siente una persona, no 'boring'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I'm bored in my classes.",
+   "natural": "I'm bored in class.",
+   "reply": "That sounds frustrating! Do you find the lessons too easy or too difficult?",
+   "seconds": 3.18
+  },
+  {
+   "text": "I want that you help me.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "I want that you help me",
+     "corrected": "I want you to help me",
+     "explanation": "Después de 'want', usamos la estructura 'want + someone + to + verb' en lugar de 'that someone do'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I want you to help me.",
+   "natural": "Could you help me?",
+   "reply": "Of course! I'd love to help you with your English. What would you like to talk about today?",
+   "seconds": 5.43
+  },
+  {
+   "text": "People is very friendly here.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "People is",
+     "corrected": "People are",
+     "explanation": "El verbo 'are' se usa con el sujeto plural 'people'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "People are very friendly here.",
+   "natural": "The people here are really friendly.",
+   "reply": "That is wonderful to hear! How long have you been living in this city?",
+   "seconds": 2.93
+  },
+  {
+   "text": "I live here since three years.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "live",
+     "corrected": "have lived",
+     "explanation": "Usamos 'have lived' porque la acción comenzó en el pasado y continúa hasta ahora.",
+     "kind": "verb_tense"
+    },
+    {
+     "original": "since three years",
+     "corrected": "for three years",
+     "explanation": "Usamos 'for' con una duración de tiempo (tres años) y 'since' con un punto de inicio (desde 2020).",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "I have lived here for three years.",
+   "natural": "I've been living here for three years.",
+   "reply": "That's great! How has your life changed since you moved here?",
+   "seconds": 5.41
+  },
+  {
+   "text": "She explained me the problem.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "explained me",
+     "corrected": "explained to me",
+     "explanation": "El verbo 'explain' necesita la preposición 'to' antes del objeto indirecto.",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "She explained to me the problem.",
+   "natural": "She explained the problem to me.",
+   "reply": "I'm sorry to hear that you had a problem. Did she solve it for you?",
+   "seconds": 3.3
+  },
+  {
+   "text": "I am studying English since January.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "am studying",
+     "corrected": "have been studying",
+     "explanation": "Usamos 'present perfect continuous' para acciones que empezaron en el pasado y continúan hasta ahora.",
+     "kind": "grammar"
+    },
+    {
+     "original": "since January",
+     "corrected": "since January",
+     "explanation": "'Since' es correcto aquí porque indica un punto de inicio específico.",
+     "kind": "vocabulary"
+    }
+   ],
+   "corrected": "I have been studying English since January.",
+   "natural": "I've been studying English since January.",
+   "reply": "That is great! How many hours do you study every day?",
+   "seconds": 4.93
+  },
+  {
+   "text": "Can you borrow me your pen?",
+   "ok": false,
+   "corrections": [
+    {
+     "original": "borrow me",
+     "corrected": "borrow me",
+     "explanation": "La preposición correcta después de 'borrow' es 'from', no 'me'.",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "Can you borrow from me your pen?",
+   "natural": "Could I borrow your pen, please?",
+   "reply": "Sure! Here it is. Do you need it for a class or just to write something?",
+   "seconds": 3.69
+  },
+  {
+   "text": "I go to the gym three times for week.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "for",
+     "corrected": "a",
+     "explanation": "Usamos 'a' en lugar de 'for' antes de días o periodos cortos como 'week'.",
+     "kind": "preposition"
+    },
+    {
+     "original": "three times for week",
+     "corrected": "three times a week",
+     "explanation": "La expresión correcta es 'three times a week'.",
+     "kind": "word_order"
+    }
+   ],
+   "corrected": "I go to the gym three times a week.",
+   "natural": "I hit the gym three times a week.",
+   "reply": "That is a great routine! How do you feel after your workout?",
+   "seconds": 5.03
+  },
+  {
+   "text": "We discussed about the project.",
+   "ok": false,
+   "corrections": [
+    {
+     "original": "discussed",
+     "corrected": "talked",
+     "explanation": "No se usa 'discuss' con la preposición 'about'; se dice 'discuss something' o 'talk about something'.",
+     "kind": "preposition"
+    },
+    {
+     "original": "about",
+     "corrected": "",
+     "explanation": "El verbo 'discuss' no lleva preposición después de él.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "We talked about the project.",
+   "natural": "We discussed the project.",
+   "reply": "That sounds like a productive meeting! Did you reach any conclusions or do you still have questions?",
+   "seconds": 4.94
+  },
+  {
+   "text": "I have a lot of homeworks.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "homeworks",
+     "corrected": "homework",
+     "explanation": "Homework es incontable en inglés, por lo que no lleva 's'.",
+     "kind": "vocabulary"
+    }
+   ],
+   "corrected": "I have a lot of homework.",
+   "natural": "I have so much homework!",
+   "reply": "That sounds really busy! Do you have any fun classes today?",
+   "seconds": 3.31
+  },
+  {
+   "text": "I am very exciting about the trip.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "exciting",
+     "corrected": "excited",
+     "explanation": "Usamos 'excited' para describir cómo se siente una persona, no 'exciting'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I am very excited about the trip.",
+   "natural": "I'm really excited about the trip!",
+   "reply": "That is wonderful! What are you going to do on your trip?",
+   "seconds": 3.32
+  },
+  {
+   "text": "He said me that he was tired.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "He said me",
+     "corrected": "He told me",
+     "explanation": "Usamos 'tell' en lugar de 'say' cuando indicamos a quién se le dice algo.",
+     "kind": "grammar"
+    },
+    {
+     "original": "he was tired",
+     "corrected": "he had been tired",
+     "explanation": "Como la acción principal ('said') ya ocurrió, usamos el pasado perfecto para la acción anterior.",
+     "kind": "verb_tense"
+    }
+   ],
+   "corrected": "He told me that he had been tired.",
+   "natural": "He told me he was tired.",
+   "reply": "I'm sorry to hear that. Did he rest well or is he still feeling tired?",
+   "seconds": 5.55
+  },
+  {
+   "text": "I arrived to the office at nine.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "arrived to",
+     "corrected": "arrived at",
+     "explanation": "Usamos 'at' para lugares específicos como oficinas o casas.",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "I arrived at the office at nine.",
+   "natural": "I got to the office at nine.",
+   "reply": "That sounds like a good start to your day! Did you have any interesting meetings this morning?",
+   "seconds": 3.74
+  },
+  {
+   "text": "It depends of the weather.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "depends",
+     "corrected": "depends",
+     "explanation": "No error: 'depend' is correct here because the subject 'it' is singular.",
+     "kind": "grammar"
+    },
+    {
+     "original": "of",
+     "corrected": "on",
+     "explanation": "Error: The correct preposition with 'depend' is 'on', not 'of'.",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "It depends on the weather.",
+   "natural": "It depends on the weather.",
+   "reply": "That makes sense! Does bad weather stop you from going out, or do you still go?",
+   "seconds": 4.79
+  },
+  {
+   "text": "I didn't knew the answer.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "didn't knew",
+     "corrected": "didn't know",
+     "explanation": "Después de 'did' o 'didn't', el verbo siempre va en su forma base sin la terminación -s, -ed o -ing.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I didn't know the answer.",
+   "natural": "I didn't know the answer.",
+   "reply": "That is okay! Sometimes we just don't know things yet. What subject were you studying?",
+   "seconds": 4.32
+  },
+  {
+   "text": "My father is engineer.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "is",
+     "corrected": "is an",
+     "explanation": "Necesitas un artículo 'an' antes de la palabra que empieza con vocal.",
+     "kind": "grammar"
+    },
+    {
+     "original": "engineer",
+     "corrected": "engineer",
+     "explanation": "La profesión necesita el artículo 'an' antes de ella.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "My father is an engineer.",
+   "natural": "My dad is an engineer.",
+   "reply": "That sounds interesting! What does he do all day?",
+   "seconds": 4.48
+  },
+  {
+   "text": "I have been in London last year.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "have been",
+     "corrected": "was",
+     "explanation": "Para hablar de una acción completada en el pasado específico, usa el pasado simple (was), no el presente perfecto.",
+     "kind": "verb_tense"
+    }
+   ],
+   "corrected": "I was in London last year.",
+   "natural": "I was in London last year.",
+   "reply": "That sounds like an amazing trip! What did you do there?",
+   "seconds": 3.77
+  },
+  {
+   "text": "She is married with a doctor.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "with",
+     "corrected": "to",
+     "explanation": "Usamos 'married to' para indicar que alguien está casado con otra persona.",
+     "kind": "preposition"
+    }
+   ],
+   "corrected": "She is married to a doctor.",
+   "natural": "She's married to a doctor.",
+   "reply": "That sounds like a great match! How long have they been together?",
+   "seconds": 3.14
+  },
+  {
+   "text": "I usually wake up at the 7.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "at the 7",
+     "corrected": "at 7",
+     "explanation": "No se usa 'the' con horas en formato numérico.",
+     "kind": "preposition"
+    },
+    {
+     "original": "7",
+     "corrected": "7:00",
+     "explanation": "Es mejor especificar las horas completas para mayor claridad.",
+     "kind": "vocabulary"
+    }
+   ],
+   "corrected": "I usually wake up at 7:00.",
+   "natural": "I usually wake up at 7.",
+   "reply": "That sounds like a good time to start the day! What do you usually do right after you wake up?",
+   "seconds": 5.16
+  },
+  {
+   "text": "What means this word?",
+   "ok": true,
+   "corrections": [],
+   "corrected": "What does this word mean?",
+   "natural": "What does this word mean?",
+   "reply": "I'm not sure which word you are talking about! Could you please tell me the word or show me where you saw it?",
+   "seconds": 2.39
+  },
+  {
+   "text": "I must to finish this report.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "must to finish",
+     "corrected": "must finish",
+     "explanation": "Después de 'must', no se usa el verbo 'to'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I must finish this report.",
+   "natural": "I have to finish this report.",
+   "reply": "That sounds like a lot of work! Are you almost done with it?",
+   "seconds": 3.04
+  },
+  {
+   "text": "The informations are on the website.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "informations",
+     "corrected": "information",
+     "explanation": "Information es incontable en inglés, así que no lleva 's'.",
+     "kind": "vocabulary"
+    }
+   ],
+   "corrected": "The information is on the website.",
+   "natural": "You can find the information on the website.",
+   "reply": "That sounds helpful! Do you need help finding the specific page?",
+   "seconds": 3.01
+  },
+  {
+   "text": "I'm used to wake up early.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "wake",
+     "corrected": "waking",
+     "explanation": "Después de 'used to', el verbo debe ir en forma gerundio (-ing).",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I'm used to waking up early.",
+   "natural": "I'm used to waking up early.",
+   "reply": "That is a good habit for starting the day! Do you feel more energetic when you wake up early?",
+   "seconds": 3.45
+  },
+  {
+   "text": "If I will have time, I will call you.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "If I will have time",
+     "corrected": "If I have time",
+     "explanation": "En las cláusulas condicionales (if), no usamos 'will' después de 'if'. Solo lo ponemos en la segunda parte de la oración.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "If I have time, I will call you.",
+   "natural": "If I have time, I'll call you.",
+   "reply": "That sounds like a good plan! Do you usually have free time in the afternoon?",
+   "seconds": 4.4
+  },
+  {
+   "text": "I look forward to see you.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "to see",
+     "corrected": "to seeing",
+     "explanation": "Después de 'look forward to', el verbo debe ir en forma gerundio (-ing).",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I look forward to seeing you.",
+   "natural": "I'm looking forward to seeing you.",
+   "reply": "That is great! I am also excited to meet you. How was your day today?",
+   "seconds": 3.45
+  },
+  {
+   "text": "We was very tired after the exam.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "We was",
+     "corrected": "We were",
+     "explanation": "El verbo 'to be' en pasado para 'we' es 'were', no 'was'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "We were very tired after the exam.",
+   "natural": "We were really exhausted after that exam.",
+   "reply": "That sounds exhausting! Did you pass the exam?",
+   "seconds": 3.43
+  },
+  {
+   "text": "I eated pizza for dinner.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "eated",
+     "corrected": "ate",
+     "explanation": "El pasado simple del verbo 'eat' es 'ate', no 'eated'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I ate pizza for dinner.",
+   "natural": "I had pizza for dinner.",
+   "reply": "That sounds delicious! Did you make it yourself or order it from a restaurant?",
+   "seconds": 3.14
+  },
+  {
+   "text": "She has two childs.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "childs",
+     "corrected": "children",
+     "explanation": "El plural de 'child' es 'children', no 'childs'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "She has two children.",
+   "natural": "She has two kids.",
+   "reply": "That is nice! Do you have any siblings or cousins?",
+   "seconds": 3.79
+  },
+  {
+   "text": "I'm going to the home now.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "the home",
+     "corrected": "home",
+     "explanation": "No necesitas 'the' antes de 'home' cuando hablas de ir a tu propia casa.",
+     "kind": "preposition"
+    },
+    {
+     "original": "I'm going to the home now",
+     "corrected": "I'm going home now",
+     "explanation": "Corrección combinada: elimina 'the' para usar la expresión natural 'going home'.",
+     "kind": "word_order"
+    }
+   ],
+   "corrected": "I'm going home now.",
+   "natural": "I'm heading home now.",
+   "reply": "That sounds nice! Are you coming back to the university tomorrow?",
+   "seconds": 5.27
+  },
+  {
+   "text": "This morning I wake up very late.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "wake",
+     "corrected": "woke",
+     "explanation": "Debes usar el pasado simple porque hablas de lo que hiciste esta mañana.",
+     "kind": "verb_tense"
+    }
+   ],
+   "corrected": "This morning I woke up very late.",
+   "natural": "I woke up very late this morning.",
+   "reply": "That sounds exhausting! Did you have to rush to get ready for your classes?",
+   "seconds": 3.75
+  },
+  {
+   "text": "I didn't sleep good last night.",
+   "ok": true,
+   "corrections": [
+    {
+     "original": "good",
+     "corrected": "well",
+     "explanation": "Después de un verbo como 'sleep', usamos el adverbio 'well' en lugar del adjetivo 'good'.",
+     "kind": "grammar"
+    }
+   ],
+   "corrected": "I didn't sleep well last night.",
+   "natural": "I didn't get much sleep last night.",
+   "reply": "I'm sorry to hear that! Did you have trouble falling asleep or did you wake up often?",
+   "seconds": 4.33
+  },
+  {
+   "text": "I went to the supermarket after class.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "I went to the supermarket after class.",
+   "natural": "I went to the supermarket after class.",
+   "reply": "That sounds like a productive way to spend your afternoon! Did you buy anything specific, or just grab some snacks?",
+   "seconds": 2.11
+  },
+  {
+   "text": "She has been working here for two years.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "She has been working here for two years.",
+   "natural": "She's been working here for two years.",
+   "reply": "That is great! How do you like your job?",
+   "seconds": 2.37
+  },
+  {
+   "text": "We usually have lunch at the cafeteria.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "We usually have lunch at the cafeteria.",
+   "natural": "We usually grab lunch at the cafeteria.",
+   "reply": "That sounds convenient! Do you like the food there?",
+   "seconds": 1.78
+  },
+  {
+   "text": "I'm looking forward to the weekend.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "I'm looking forward to the weekend.",
+   "natural": "I'm really looking forward to the weekend!",
+   "reply": "That is great! What are you planning to do during your free time?",
+   "seconds": 2.17
+  },
+  {
+   "text": "My brother is an engineer.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "My brother is an engineer.",
+   "natural": "My brother is an engineer.",
+   "reply": "That sounds interesting! What kind of engineering does he work in?",
+   "seconds": 2.0
+  },
+  {
+   "text": "I didn't have time to finish my homework.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "I didn't have time to finish my homework.",
+   "natural": "I didn't have time to finish my homework.",
+   "reply": "That sounds frustrating! Did you manage to do some of it, or did you have to wait until tomorrow?",
+   "seconds": 2.32
+  },
+  {
+   "text": "There are a lot of people in the park today.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "There are a lot of people in the park today.",
+   "natural": "There are so many people in the park today.",
+   "reply": "That sounds like a busy day! What were you doing there?",
+   "seconds": 2.12
+  },
+  {
+   "text": "He told me that he was tired.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "He told me that he was tired.",
+   "natural": "He told me he was tired.",
+   "reply": "That sounds like a long day! Did you get some rest after hearing that?",
+   "seconds": 2.47
+  },
+  {
+   "text": "If I have time, I'll call you tonight.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "If I have time, I'll call you tonight.",
+   "natural": "If I have time, I'll give you a call tonight.",
+   "reply": "That sounds great! I hope you have some free time. What did you do today?",
+   "seconds": 3.14
+  },
+  {
+   "text": "I've lived in this city since 2019.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "I've lived in this city since 2019.",
+   "natural": "I've been living in this city since 2019.",
+   "reply": "That's great! How has the city changed since you moved there?",
+   "seconds": 2.67
+  },
+  {
+   "text": "Honestly, I'm kinda tired today.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "Honestly, I'm kinda tired today.",
+   "natural": "Honestly, I'm kind of tired today.",
+   "reply": "I understand; sometimes the day just feels long. What made you so tired today?",
+   "seconds": 2.97
+  },
+  {
+   "text": "Gonna grab a coffee before my next class.",
+   "ok": true,
+   "corrections": [],
+   "corrected": "I'm gonna grab a coffee before my next class.",
+   "natural": "I'll grab a quick coffee before my next class.",
+   "reply": "That sounds like a good idea to relax! What kind of coffee do you usually drink?",
+   "seconds": 3.07
+  }
+ ]
+}

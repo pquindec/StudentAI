@@ -93,13 +93,13 @@ enum Ctl {
 
 /// Datos compartidos entre el hilo de grabación y los comandos.
 #[derive(Default)]
-struct Shared {
-    frames: AtomicU64,
-    peak: AtomicU32,
-    heard: AtomicBool,
+pub(crate) struct Shared {
+    pub(crate) frames: AtomicU64,
+    pub(crate) peak: AtomicU32,
+    pub(crate) heard: AtomicBool,
     paused: AtomicBool,
-    dropped: AtomicU64,
-    error: Mutex<Option<String>>,
+    pub(crate) dropped: AtomicU64,
+    pub(crate) error: Mutex<Option<String>>,
 }
 
 struct Active {
@@ -121,7 +121,7 @@ fn now_ms() -> u64 {
         .unwrap_or_default()
 }
 
-fn new_id() -> Result<String, String> {
+pub(crate) fn new_id() -> Result<String, String> {
     let mut b = [0u8; 16];
     File::open("/dev/urandom")
         .and_then(|mut f| f.read_exact(&mut b))
@@ -148,7 +148,7 @@ fn valid_id(id: &str) -> bool {
         })
 }
 
-fn write_private(path: &Path, data: &[u8]) -> std::io::Result<()> {
+pub(crate) fn write_private(path: &Path, data: &[u8]) -> std::io::Result<()> {
     let tmp = path.with_extension("tmp");
     {
         let mut f = File::create(&tmp)?;
@@ -206,7 +206,7 @@ pub fn repair_wav(path: &Path) -> std::io::Result<u64> {
     Ok(data)
 }
 
-fn wav_header(sample_rate: u32, data_bytes: u64) -> Vec<u8> {
+pub(crate) fn wav_header(sample_rate: u32, data_bytes: u64) -> Vec<u8> {
     let mut h = Vec::with_capacity(44);
     h.extend_from_slice(b"RIFF");
     h.extend_from_slice(&((data_bytes + 36) as u32).to_le_bytes());
@@ -250,7 +250,7 @@ pub fn concat(dir: &Path, sample_rate: u32) -> Result<(PathBuf, u64), String> {
     Ok((out_path, total / 2 * 1000 / sample_rate.max(1) as u64))
 }
 
-fn find_device(host: &cpal::Host, id: Option<&str>) -> Result<cpal::Device, String> {
+pub(crate) fn find_device(host: &cpal::Host, id: Option<&str>) -> Result<cpal::Device, String> {
     if let Some(id) = id {
         let wanted: cpal::DeviceId = id.parse().map_err(|_| "Micrófono no válido")?;
         if let Some(d) = host.device_by_id(&wanted) {
@@ -287,7 +287,7 @@ pub fn list_devices() -> Result<Vec<InputDevice>, String> {
 }
 
 /// Convierte cada bloque a mono f32 y lo pasa al hilo escritor sin bloquear el audio.
-fn build_stream<T>(
+pub(crate) fn build_stream<T>(
     device: &cpal::Device,
     config: cpal::StreamConfig,
     tx: SyncSender<Vec<f32>>,
@@ -708,7 +708,7 @@ fn read_manifest(dir: &Path) -> Option<Manifest> {
     serde_json::from_slice(&data).ok()
 }
 
-fn set_private(p: &Path) {
+pub(crate) fn set_private(p: &Path) {
     use std::os::unix::fs::PermissionsExt;
     let _ = fs::set_permissions(p, fs::Permissions::from_mode(0o700));
 }

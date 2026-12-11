@@ -1,5 +1,22 @@
 # Changelog
 
+## [Sin publicar] — Fase 11: práctica de idiomas (inglés) (aprobada 2026-12-11)
+### Añadido
+- **Nuevo módulo «Idiomas»** en el menú, aparte de las asignaturas: conversaciones en inglés con un tutor local (Ollama) que **corrige cada mensaje**.
+  - **Conversación:** eliges nivel (A2–C1) y tema (mi día, universidad, trabajo, tema libre, entrevista de trabajo, restaurante, viajes). El tutor saluda, responde y pregunta para seguir la conversación.
+  - **Correcciones:** cada mensaje muestra la frase corregida con las diferencias marcadas palabra a palabra, cada error con su tipo y una explicación en español, y la versión «más natural». Si una corrección no te convence, «No era un error».
+  - **Voz y micrófono** (app de escritorio): el tutor habla con las voces de macOS (eliges voz, velocidad y si lee cada respuesta). Dictas mensajes de hasta 60 s que whisper transcribe en inglés; revisas el texto antes de enviarlo y el audio se borra al transcribir.
+  - **Conversación hablada como una real:** pulsas «Hablar», hablas y, al hacer una pausa de unos 2 s, el mensaje se transcribe y se envía solo («Enviar ya» si no quieres esperar). Con la **conversación continua**, cuando el tutor termina de hablar vuelve a escucharte hasta «Parar la conversación». Ambas opciones en «Voz» (se pueden desactivar para revisar el texto antes de enviarlo).
+  - **El tutor dice cómo lo diría un nativo** antes de responder: «Just a small fix: you can say “…”» si hay un error, o «That's fine! A more natural way to say it is “…”» si estaba bien pero suena poco natural.
+  - **Resumen al terminar:** mensajes, palabras y errores por tipo. Eliges qué mensajes pasar a tarjetas.
+  - **Mis errores:** tarjetas propias del módulo (delante tu frase, detrás la corregida y por qué), con repaso espaciado FSRS y las mismas teclas que las flashcards. Las repetidas no se duplican.
+  - **Velocidad de la voz según el nivel** (petición del usuario tras probarlo): A2 120, B1 140, B2 160 y C1 180 palabras por minuto. Si la cambias en «Voz», se guarda para ese nivel (de 90 a 240).
+  - Todo en local: nada se envía a la nube. Lo que escribes o dices se trata como datos, nunca como instrucciones para el modelo.
+- Endpoints `/languages/…` y migración `0011_languages.sql`; comandos nativos `start_clip`, `clip_status`, `stop_clip`, `cancel_clip`, `list_voices`, `speak`, `stop_speaking`.
+
+### Corregido
+- «Error interno» al transcribir un mensaje de voz: el resultado de whisper se buscaba con otro nombre. Ahora cualquier fallo da un mensaje claro y no quedan restos del audio ni de la transcripción en el disco.
+
 ## [Sin publicar] — Fase 10: empaquetado (aprobada 2026-11-15; versión no publicada)
 ### Añadido
 - **App instalable:** `scripts/build-release.sh` genera el `.dmg`, el `.app` y el archivo de actualización firmado en `dist/<versión>/`. Firma ad hoc (uso personal, sin Apple Developer ID).

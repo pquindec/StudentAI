@@ -21,6 +21,13 @@
     "allow-recover-recording",
     "allow-discard-recording",
     "allow-open-ollama-download",
+    "allow-start-clip",
+    "allow-clip-status",
+    "allow-stop-clip",
+    "allow-cancel-clip",
+    "allow-list-voices",
+    "allow-speak",
+    "allow-stop-speaking",
     "allow-check-update",
     "allow-install-update"
   ]

@@ -22,6 +22,7 @@ from tests.test_chat import FakeChat
 from tests.test_exams import FakeExamLLM
 from tests.test_flashcards import FakeCardLLM
 from tests.test_generation import FakeLLM
+from tests.test_languages import FakeTutor
 
 MODELS = ["qwen3.5:9b", "qwen3.5:4b"]
 
@@ -34,6 +35,7 @@ class E2ELLM:
     def __init__(self) -> None:
         self.chat_fake = FakeChat()
         self.docs, self.exam, self.cards = FakeLLM(invent=False), FakeExamLLM(), FakeCardLLM()
+        self.tutor = FakeTutor()
 
     def info(self) -> RuntimeInfo:
         return RuntimeInfo(running=True, version="e2e", models=[*MODELS, index.EMBED_MODEL])
@@ -56,6 +58,8 @@ class E2ELLM:
             return self.cards.chat(req, **kw)
         if "questions" in props or "verdicts" in props:
             return self.exam.chat(req, **kw)
+        if "reply" in props:  # tutor de idiomas (Fase 11): corrección y respuesta
+            return self.tutor.chat(req, **kw)
         if props:
             return self.docs.chat(req, **kw)
         return self.chat_fake.chat(req, **kw)

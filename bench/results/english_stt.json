@@ -1,0 +1,209 @@
+{
+ "voice": "Samantha",
+ "sentences": 40,
+ "error_kept": 38,
+ "ratio": 0.95,
+ "seconds_median": 0.66,
+ "rows": [
+  {
+   "text": "Yesterday I go to the university by bus.",
+   "heard": "Yesterday I go to the university by bus.",
+   "error_kept": true
+  },
+  {
+   "text": "I have 25 years.",
+   "heard": "I have 25 years.",
+   "error_kept": true
+  },
+  {
+   "text": "She don't like coffee.",
+   "heard": "She don't like coffee.",
+   "error_kept": true
+  },
+  {
+   "text": "I am agree with you.",
+   "heard": "I am agree with you.",
+   "error_kept": true
+  },
+  {
+   "text": "My sister is more tall than me.",
+   "heard": "My sister is more tall than me.",
+   "error_kept": true
+  },
+  {
+   "text": "I didn't went to class today.",
+   "heard": "I didn't went to class today.",
+   "error_kept": true
+  },
+  {
+   "text": "He works in a hospital since 2020.",
+   "heard": "He works in a hospital since 2020.",
+   "error_kept": true
+  },
+  {
+   "text": "I need to make my homework.",
+   "heard": "I need to make my homework.",
+   "error_kept": true
+  },
+  {
+   "text": "There is many people in the library.",
+   "heard": "There is many people in the library.",
+   "error_kept": true
+  },
+  {
+   "text": "I'm boring in my classes.",
+   "heard": "I'm boring in my classes.",
+   "error_kept": true
+  },
+  {
+   "text": "I want that you help me.",
+   "heard": "I want that you help me.",
+   "error_kept": true
+  },
+  {
+   "text": "People is very friendly here.",
+   "heard": "People is very friendly here.",
+   "error_kept": true
+  },
+  {
+   "text": "I live here since three years.",
+   "heard": "I live here since three years.",
+   "error_kept": true
+  },
+  {
+   "text": "She explained me the problem.",
+   "heard": "She explained me the problem.",
+   "error_kept": true
+  },
+  {
+   "text": "I am studying English since January.",
+   "heard": "I am studying English since January.",
+   "error_kept": true
+  },
+  {
+   "text": "Can you borrow me your pen?",
+   "heard": "Can you borrow me your pen?",
+   "error_kept": true
+  },
+  {
+   "text": "I go to the gym three times for week.",
+   "heard": "I go to the gym three times per week.",
+   "error_kept": false
+  },
+  {
+   "text": "We discussed about the project.",
+   "heard": "We discussed about the project.",
+   "error_kept": true
+  },
+  {
+   "text": "I have a lot of homeworks.",
+   "heard": "I have a lot of homeworks.",
+   "error_kept": true
+  },
+  {
+   "text": "I am very exciting about the trip.",
+   "heard": "I am very exciting about the trip.",
+   "error_kept": true
+  },
+  {
+   "text": "He said me that he was tired.",
+   "heard": "He said me that he was tired.",
+   "error_kept": true
+  },
+  {
+   "text": "I arrived to the office at nine.",
+   "heard": "I arrived to the office at 9.",
+   "error_kept": true
+  },
+  {
+   "text": "It depends of the weather.",
+   "heard": "It depends of the weather.",
+   "error_kept": true
+  },
+  {
+   "text": "I didn't knew the answer.",
+   "heard": "I didn't knew the answer.",
+   "error_kept": true
+  },
+  {
+   "text": "My father is engineer.",
+   "heard": "My father is engineer.",
+   "error_kept": true
+  },
+  {
+   "text": "I have been in London last year.",
+   "heard": "I have been in London last year.",
+   "error_kept": true
+  },
+  {
+   "text": "She is married with a doctor.",
+   "heard": "She is married with a doctor.",
+   "error_kept": true
+  },
+  {
+   "text": "I usually wake up at the 7.",
+   "heard": "I usually wake up at the 7.",
+   "error_kept": true
+  },
+  {
+   "text": "What means this word?",
+   "heard": "What means this word?",
+   "error_kept": true
+  },
+  {
+   "text": "I must to finish this report.",
+   "heard": "I must to finish this report.",
+   "error_kept": true
+  },
+  {
+   "text": "The informations are on the website.",
+   "heard": "The informations are on the website.",
+   "error_kept": true
+  },
+  {
+   "text": "I'm used to wake up early.",
+   "heard": "I'm used to wake up early.",
+   "error_kept": true
+  },
+  {
+   "text": "If I will have time, I will call you.",
+   "heard": "If I will have time, I will call you.",
+   "error_kept": true
+  },
+  {
+   "text": "I look forward to see you.",
+   "heard": "I look forward to see you.",
+   "error_kept": true
+  },
+  {
+   "text": "We was very tired after the exam.",
+   "heard": "We was very tired after the exam.",
+   "error_kept": true
+  },
+  {
+   "text": "I eated pizza for dinner.",
+   "heard": "I ate a pizza for dinner.",
+   "error_kept": false
+  },
+  {
+   "text": "She has two childs.",
+   "heard": "She has two childs.",
+   "error_kept": true
+  },
+  {
+   "text": "I'm going to the home now.",
+   "heard": "I'm going to the home now.",
+   "error_kept": true
+  },
+  {
+   "text": "This morning I wake up very late.",
+   "heard": "This morning I wake up very late.",
+   "error_kept": true
+  },
+  {
+   "text": "I didn't sleep good last night.",
+   "heard": "I didn't sleep good last night.",
+   "error_kept": true
+  }
+ ]
+}

@@ -57,6 +57,33 @@ export interface UpdateProgress {
   total: number | null
 }
 
+export interface ClipStatus {
+  active: boolean
+  elapsed_ms: number
+  level: number
+  heard: boolean
+  /** Se alcanzó el máximo (60 s): hay que parar y enviar. */
+  full: boolean
+  /** Ya se oyó voz. */
+  speaking: boolean
+  /** Dejaste de hablar (pausa de ~2 s): hay que parar y enviar. */
+  ended: boolean
+  /** No se oyó a nadie en los primeros ~10 s. */
+  no_speech: boolean
+  error: string | null
+}
+
+export interface Clip {
+  clip: string
+  duration_ms: number
+  heard: boolean
+}
+
+export interface Voice {
+  name: string
+  locale: string
+}
+
 export interface Native {
   devices(): Promise<InputDevice[]>
   status(): Promise<RecordingStatus>
@@ -78,6 +105,16 @@ export interface Native {
   onUpdateProgress(cb: (p: UpdateProgress) => void): Promise<() => void>
   /** Abre ollama.com/download/mac en el navegador (URL fija en Rust). */
   openOllamaDownload(): Promise<void>
+  /** Idiomas: mensaje de voz corto (máx. 60 s) en memoria; al parar se guarda para transcribir. */
+  startClip(deviceId?: string): Promise<ClipStatus>
+  clipStatus(): Promise<ClipStatus>
+  stopClip(): Promise<Clip>
+  cancelClip(): Promise<void>
+  /** Voces de macOS en inglés. */
+  voices(): Promise<Voice[]>
+  /** Lee el texto en voz alta y resuelve al terminar (true si se interrumpió). */
+  speak(text: string, voice: string | null, rate: number): Promise<boolean>
+  stopSpeaking(): Promise<void>
 }
 
 type Invoke = (cmd: string, args?: Record<string, unknown>) => Promise<unknown>
@@ -113,6 +150,18 @@ export function desktopNative(invoke: Invoke): Native {
     },
     openOllamaDownload: async () => {
       await invoke('open_ollama_download')
+    },
+    startClip: async (deviceId) =>
+      (await invoke('start_clip', { deviceId: deviceId ?? null })) as ClipStatus,
+    clipStatus: async () => (await invoke('clip_status')) as ClipStatus,
+    stopClip: async () => (await invoke('stop_clip')) as Clip,
+    cancelClip: async () => {
+      await invoke('cancel_clip')
+    },
+    voices: async () => (await invoke('list_voices')) as Voice[],
+    speak: async (text, voice, rate) => (await invoke('speak', { text, voice, rate })) as boolean,
+    stopSpeaking: async () => {
+      await invoke('stop_speaking')
     },
     onUpdateProgress: async (cb) => {
       const { listen } = await import('@tauri-apps/api/event')

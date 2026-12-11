@@ -16,6 +16,7 @@ from app.api.routes import (
     flashcards,
     internal,
     jobs,
+    languages,
     live,
     setup,
     sources,
@@ -70,6 +71,7 @@ def create_app(settings: Settings, run_jobs: bool = True) -> FastAPI:
         stats,
         cloud,
         setup,
+        languages,
         internal,
     ):
         app.include_router(module.router, prefix=API_PREFIX)

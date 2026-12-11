@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-start-clip"
+description = "Enables the start_clip command without any pre-configured scope."
+commands.allow = ["start_clip"]
+
+[[permission]]
+identifier = "deny-start-clip"
+description = "Denies the start_clip command without any pre-configured scope."
+commands.deny = ["start_clip"]

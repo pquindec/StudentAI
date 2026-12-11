@@ -20,6 +20,7 @@
 | 9 — QA y seguridad | ✅ Aprobada por el usuario (2026-11-07) |
 | 9.5 — Examen en vivo en el aula | ✅ Aprobada por el usuario (2026-11-10) |
 | 10 — Empaquetado | ✅ Aprobada por el usuario (2026-11-15) |
+| 11 — Práctica de idiomas (inglés) | 🔄 En curso (aprobada el 2026-11-15) |
 
 ### Ajustes tras la prueba del usuario (2026-11-05)
 - [x] Copiar texto en resúmenes, apuntes y asistente; resúmenes proporcionales al material (0.6.1)
@@ -202,3 +203,24 @@ Contexto: en el aula, con la Wi-Fi de la universidad, 15–20 personas, para **p
 - [x] Prueba de instalación limpia en un usuario de macOS nuevo. **1.ª prueba (2026-11-11):** instala y arranca, pero el micrófono no pedía permiso → corregido (falta el entitlement de audio con el runtime reforzado). **2.ª prueba (usuario):** instala, abre el asistente, graba y transcribe ✓
 - [ ] Publicar en GitHub Releases: **no por ahora** (decidido por el usuario, 2026-11-15; uso personal). Antes de publicar: quitar las rutas con el nombre de usuario del Mac que quedan al compilar y probar una actualización real de punta a punta
 - **Criterio de aceptación:** se instala y funciona en un Mac Apple Silicon limpio, con Ollama instalado mediante el asistente.
+
+## Fase 11 — Práctica de idiomas: inglés (aprobada por el usuario el 2026-11-15)
+Decisiones del usuario: **módulo aparte** («Idiomas», fuera de las asignaturas); **voces de macOS**; **correcciones en cada mensaje**; las flashcards de errores van a **su propio mazo dentro del módulo de idiomas** (no a las asignaturas).
+- [x] Prueba previa (`bench/bench_english.py`):
+  - [x] ¿whisper conserva los errores al transcribir? 38/40 con la voz Samantha (se «arreglan» «for week» → «per week» y «eated» → «ate»); 0,66 s por frase. Con voz real y acento puede variar: el texto se revisa antes de enviarlo
+  - [x] Correcciones de qwen3.5:9b: 39/40 bien (1 errónea: «borrow from me»), 0/12 correcciones falsas, 3,45 s por turno (BENCHMARKS §11)
+- [x] Resultados presentados al usuario; aprobó construir con el diseño propuesto (2026-11-15)
+- [x] Conversación con correcciones en cada mensaje, nivel (A2–C1) y 7 temas (`/languages/sessions…`, migración 0011)
+  - [x] Corrección y respuesta en dos llamadas en paralelo: con el historial delante, el modelo «corregía» frases correctas (BENCHMARKS §11.3). Turno de 4-6 s en local
+  - [x] Diferencias palabra a palabra entre tu frase y la corregida, versión «más natural» y «No era un error» por corrección
+- [x] Voz de macOS (`say`, texto por stdin, voz solo de la lista instalada, velocidad acotada) con lectura automática opcional; micrófono con clips cortos (≤ 60 s, en memoria, WAV 0600 que se borra al transcribir)
+- [x] Errores → tarjetas del módulo de idiomas, con repaso FSRS propio («Mis errores»)
+- [x] Resumen de la conversación (mensajes, palabras, errores por tipo) y selección de mensajes para tarjetas
+- [x] Pruebas: backend 253 (7 nuevas de idiomas y DAST con los nuevos endpoints), frontend 47 (diferencias y voz), Rust 11 (clip WAV y lista de voces)
+- [x] E2E `e2e/languages.spec.ts` ejecutada el 2026-12-11: pasa, y la batería completa de E2E también (12/12, 26,6 s). En la sesión anterior no se pudo ejecutar porque fallaba el entorno, no la prueba
+- [x] **Fallo en la prueba del usuario (2026-11-17): «Error interno» al dictar.** El WAV temporal se llamaba `clip-<id>.16k.wav`; whisper escribía `clip-<id>.16k.json` y se buscaba `clip-<id>.json` (500, y el `.json` con la transcripción quedaba en el disco). Corregido el nombre, cualquier fallo de whisper da un error claro (422 `stt_failed`), se borran también los restos de whisper y la app barre `practice/clip-*` al abrir. Probado con whisper real: 200 y sin restos
+- [x] **Conversación más real (petición del usuario, 2026-11-17):** al pulsar «Hablar» el mensaje se envía solo cuando haces una pausa de 2 s (detector de voz en Rust con calibración del ruido de fondo; botón «Enviar ya»); conversación continua (cuando el tutor termina de hablar vuelve a escuchar hasta «Parar la conversación»; si no oye a nadie en 10 s se detiene); el tutor dice primero cómo se diría de forma nativa («Just a small fix: you can say “…”» / «That's fine! A more natural way to say it is “…”») y luego sigue. Opciones en «Voz» (activadas por defecto). Probado con Ollama real; el detector solo con señales sintéticas: falta probarlo con el micrófono
+- [x] Prueba del usuario en la app (2026-12-11): «va bien»; el tutor hablaba demasiado rápido para su nivel
+- [x] **Velocidad de la voz por nivel** (petición del usuario, 2026-12-11): A2 120, B1 140, B2 160, C1 180 palabras/min; el ajuste manual se guarda por nivel (`rateFor`, `RATE_BY_LEVEL`). Pruebas: frontend 48, E2E de idiomas
+- [x] Fase 11 aprobada por el usuario el 2026-12-11; commit y push a GitHub
+

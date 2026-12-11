@@ -17,6 +17,9 @@ import { Exams } from './pages/Exams'
 import { ExamEditor } from './pages/ExamEditor'
 import { ExamView } from './pages/ExamView'
 import { Flashcards } from './pages/Flashcards'
+import { LangConversation } from './pages/LangConversation'
+import { LangReview } from './pages/LangReview'
+import { Languages } from './pages/Languages'
 import { Import } from './pages/Import'
 import { Library } from './pages/Library'
 import { LiveRoom } from './pages/LiveRoom'
@@ -96,6 +99,12 @@ function Page({ route, status }: { route: Route; status: ReturnType<typeof useBa
       return <Settings />
     case 'setup':
       return <Setup />
+    case 'languages':
+      return <Languages />
+    case 'langSession':
+      return <LangConversation key={route.id} id={route.id} />
+    case 'langReview':
+      return <LangReview />
     case 'notes':
     case 'summaries':
       return <Documents key={route.name} kind={route.name === 'notes' ? 'notes' : 'summary'} />

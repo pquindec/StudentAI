@@ -4265,6 +4265,551 @@
           }
         }
       }
+    },
+    "/api/v1/languages/sessions": {
+      "get": {
+        "tags": ["languages"],
+        "summary": "List Sessions",
+        "operationId": "list_sessions_api_v1_languages_sessions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LangSessionListOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Sessions Api V1 Languages Sessions Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["languages"],
+        "summary": "Create Session",
+        "operationId": "create_session_api_v1_languages_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangSessionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangSessionDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/sessions/{conversation_id}": {
+      "get": {
+        "tags": ["languages"],
+        "summary": "Get Session",
+        "operationId": "get_session_api_v1_languages_sessions__conversation_id__get",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangSessionDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["languages"],
+        "summary": "Delete Session",
+        "operationId": "delete_session_api_v1_languages_sessions__conversation_id__delete",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/sessions/{conversation_id}/messages": {
+      "post": {
+        "tags": ["languages"],
+        "summary": "Send Message",
+        "description": "Corrige tu mensaje y devuelve la conversación con la respuesta del tutor (local).",
+        "operationId": "send_message_api_v1_languages_sessions__conversation_id__messages_post",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangMessageIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangSessionDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/sessions/{conversation_id}/finish": {
+      "post": {
+        "tags": ["languages"],
+        "summary": "Finish Session",
+        "operationId": "finish_session_api_v1_languages_sessions__conversation_id__finish_post",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangSessionDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/turns/{turn_id}/corrections/{index}": {
+      "put": {
+        "tags": ["languages"],
+        "summary": "Dismiss Correction",
+        "description": "Marca una corrección como «no era un error» (no irá a las tarjetas) o la recupera.",
+        "operationId": "dismiss_correction_api_v1_languages_turns__turn_id__corrections__index__put",
+        "parameters": [
+          {
+            "name": "turn_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Turn Id"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Index"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangDismissIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangSessionDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/sessions/{conversation_id}/cards": {
+      "post": {
+        "tags": ["languages"],
+        "summary": "Create Cards",
+        "operationId": "create_cards_api_v1_languages_sessions__conversation_id__cards_post",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Conversation Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangCardsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangCardsCreatedOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/transcribe": {
+      "post": {
+        "tags": ["languages"],
+        "summary": "Transcribe",
+        "description": "Transcribe en inglés un clip grabado por la app (en la carpeta de práctica) y lo borra.",
+        "operationId": "transcribe_api_v1_languages_transcribe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangTranscribeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangTranscribeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/cards": {
+      "get": {
+        "tags": ["languages"],
+        "summary": "List Cards",
+        "operationId": "list_cards_api_v1_languages_cards_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LangCardOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Cards Api V1 Languages Cards Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/cards/{language_card_id}": {
+      "patch": {
+        "tags": ["languages"],
+        "summary": "Update Card",
+        "operationId": "update_card_api_v1_languages_cards__language_card_id__patch",
+        "parameters": [
+          {
+            "name": "language_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Language Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangCardPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangCardOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["languages"],
+        "summary": "Delete Card",
+        "operationId": "delete_card_api_v1_languages_cards__language_card_id__delete",
+        "parameters": [
+          {
+            "name": "language_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Language Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/study": {
+      "get": {
+        "tags": ["languages"],
+        "summary": "Study",
+        "operationId": "study_api_v1_languages_study_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangStudyOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/languages/cards/{language_card_id}/review": {
+      "post": {
+        "tags": ["languages"],
+        "summary": "Review Card",
+        "operationId": "review_card_api_v1_languages_cards__language_card_id__review_post",
+        "parameters": [
+          {
+            "name": "language_card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Language Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LangReviewIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LangCardOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -6678,6 +7223,530 @@
           "finished_at"
         ],
         "title": "JobOut"
+      },
+      "LangCardOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["new", "learning", "review", "relearning"],
+            "title": "State"
+          },
+          "due_at": {
+            "type": "string",
+            "title": "Due At"
+          },
+          "reps": {
+            "type": "integer",
+            "title": "Reps"
+          },
+          "lapses": {
+            "type": "integer",
+            "title": "Lapses"
+          },
+          "mastered": {
+            "type": "boolean",
+            "title": "Mastered"
+          },
+          "suspended": {
+            "type": "boolean",
+            "title": "Suspended"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "front",
+          "back",
+          "state",
+          "due_at",
+          "reps",
+          "lapses",
+          "mastered",
+          "suspended",
+          "created_at"
+        ],
+        "title": "LangCardOut"
+      },
+      "LangCardPatch": {
+        "properties": {
+          "suspended": {
+            "type": "boolean",
+            "title": "Suspended"
+          }
+        },
+        "type": "object",
+        "required": ["suspended"],
+        "title": "LangCardPatch"
+      },
+      "LangCardsCreatedOut": {
+        "properties": {
+          "created": {
+            "type": "integer",
+            "title": "Created"
+          },
+          "skipped": {
+            "type": "integer",
+            "title": "Skipped"
+          }
+        },
+        "type": "object",
+        "required": ["created", "skipped"],
+        "title": "LangCardsCreatedOut"
+      },
+      "LangCardsIn": {
+        "properties": {
+          "turn_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Turn Ids"
+          }
+        },
+        "type": "object",
+        "title": "LangCardsIn"
+      },
+      "LangCorrectionOut": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original"
+          },
+          "corrected": {
+            "type": "string",
+            "title": "Corrected"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "grammar",
+              "verb_tense",
+              "vocabulary",
+              "word_order",
+              "preposition",
+              "spelling",
+              "other"
+            ],
+            "title": "Kind"
+          },
+          "dismissed": {
+            "type": "boolean",
+            "title": "Dismissed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": ["original", "corrected", "explanation", "kind"],
+        "title": "LangCorrectionOut"
+      },
+      "LangDismissIn": {
+        "properties": {
+          "dismissed": {
+            "type": "boolean",
+            "title": "Dismissed",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "LangDismissIn"
+      },
+      "LangMessageIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": ["text"],
+        "title": "LangMessageIn"
+      },
+      "LangReviewIn": {
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "enum": [1, 2, 3, 4],
+            "title": "Rating"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "maximum": 3600000.0,
+            "minimum": 0.0,
+            "title": "Duration Ms",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": ["rating"],
+        "title": "LangReviewIn"
+      },
+      "LangSessionDetailOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "language": {
+            "type": "string",
+            "const": "en",
+            "title": "Language"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["A2", "B1", "B2", "C1"],
+            "title": "Level"
+          },
+          "topic": {
+            "type": "string",
+            "enum": ["day", "university", "work", "free", "interview", "restaurant", "travel"],
+            "title": "Topic"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/LangTurnOut"
+            },
+            "type": "array",
+            "title": "Turns"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/LangSummaryOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "language",
+          "level",
+          "topic",
+          "title",
+          "ended_at",
+          "created_at",
+          "updated_at",
+          "turns",
+          "summary"
+        ],
+        "title": "LangSessionDetailOut"
+      },
+      "LangSessionIn": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": ["A2", "B1", "B2", "C1"],
+            "title": "Level",
+            "default": "B1"
+          },
+          "topic": {
+            "type": "string",
+            "enum": ["day", "university", "work", "free", "interview", "restaurant", "travel"],
+            "title": "Topic",
+            "default": "day"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": ["title"],
+        "title": "LangSessionIn"
+      },
+      "LangSessionListOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "language": {
+            "type": "string",
+            "const": "en",
+            "title": "Language"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["A2", "B1", "B2", "C1"],
+            "title": "Level"
+          },
+          "topic": {
+            "type": "string",
+            "enum": ["day", "university", "work", "free", "interview", "restaurant", "travel"],
+            "title": "Topic"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "messages": {
+            "type": "integer",
+            "title": "Messages"
+          },
+          "corrections": {
+            "type": "integer",
+            "title": "Corrections"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "language",
+          "level",
+          "topic",
+          "title",
+          "ended_at",
+          "created_at",
+          "updated_at",
+          "messages",
+          "corrections",
+          "preview"
+        ],
+        "title": "LangSessionListOut"
+      },
+      "LangStudyOut": {
+        "properties": {
+          "card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LangCardOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "intervals": {
+            "items": {
+              "$ref": "#/components/schemas/IntervalOut"
+            },
+            "type": "array",
+            "title": "Intervals"
+          },
+          "learning": {
+            "type": "integer",
+            "title": "Learning"
+          },
+          "review": {
+            "type": "integer",
+            "title": "Review"
+          },
+          "new": {
+            "type": "integer",
+            "title": "New"
+          },
+          "next_due_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Due At"
+          }
+        },
+        "type": "object",
+        "required": ["card", "intervals", "learning", "review", "new", "next_due_at"],
+        "title": "LangStudyOut"
+      },
+      "LangSummaryOut": {
+        "properties": {
+          "messages": {
+            "type": "integer",
+            "title": "Messages"
+          },
+          "words": {
+            "type": "integer",
+            "title": "Words"
+          },
+          "corrections": {
+            "type": "integer",
+            "title": "Corrections"
+          },
+          "by_kind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Kind"
+          },
+          "turns_with_errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Turns With Errors"
+          }
+        },
+        "type": "object",
+        "required": ["messages", "words", "corrections", "by_kind", "turns_with_errors"],
+        "title": "LangSummaryOut"
+      },
+      "LangTranscribeIn": {
+        "properties": {
+          "clip": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Clip"
+          }
+        },
+        "type": "object",
+        "required": ["clip"],
+        "title": "LangTranscribeIn"
+      },
+      "LangTranscribeOut": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": ["text"],
+        "title": "LangTranscribeOut"
+      },
+      "LangTurnOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["user", "tutor"],
+            "title": "Role"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "corrected": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corrected"
+          },
+          "natural": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Natural"
+          },
+          "corrections": {
+            "items": {
+              "$ref": "#/components/schemas/LangCorrectionOut"
+            },
+            "type": "array",
+            "title": "Corrections"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "position",
+          "role",
+          "text",
+          "corrected",
+          "natural",
+          "corrections",
+          "created_at"
+        ],
+        "title": "LangTurnOut"
       },
       "LiveAnswerOut": {
         "properties": {

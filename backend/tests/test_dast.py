@@ -27,6 +27,7 @@ from tests.test_chat import FakeChat, _ask
 from tests.test_exams import TEXT, FakeExamLLM, _exam, _source, _start
 from tests.test_flashcards import FakeCardLLM, _deck
 from tests.test_generation import FakeLLM, _wait
+from tests.test_languages import FakeTutor
 
 H = dict[str, str]
 Op = tuple[str, str, dict[str, Any]]  # método, ruta, operación OpenAPI
@@ -127,6 +128,21 @@ def world(
     ids["deck_id"] = deck["id"]
     ids["card_id"] = deck["cards"][0]["id"]
 
+    use(FakeTutor())
+    conv = client.post(
+        "/api/v1/languages/sessions", headers=auth, json={"topic": "day", "title": "Mi día"}
+    ).json()
+    ids["conversation_id"] = conv["id"]
+    conv = client.post(
+        f"/api/v1/languages/sessions/{conv['id']}/messages",
+        headers=auth,
+        json={"text": "Yesterday I go to the park"},
+    ).json()
+    ids["turn_id"] = conv["turns"][1]["id"]
+    ids["index"] = "0"
+    client.post(f"/api/v1/languages/sessions/{conv['id']}/cards", headers=auth, json={})
+    ids["language_card_id"] = client.get("/api/v1/languages/cards", headers=auth).json()[0]["id"]
+
     _idle(client, auth)
     jobs = client.get("/api/v1/jobs?active=false&limit=200", headers=auth).json()
     ids["job_id"] = next(j["id"] for j in jobs if j["source_id"] is None)
@@ -180,6 +196,11 @@ BODIES: dict[tuple[str, str], Any] = {
     ("PUT", "/exams/{exam_id}/manual"): MANUAL,
     ("PUT", "/live/{live_id}/lock"): {"locked": True},
     ("PUT", "/live/{live_id}/participants/{participant_id}/answers/{question_id}"): {"points": 1},
+    ("POST", "/languages/sessions/{conversation_id}/messages"): {"text": "hi"},
+    ("POST", "/languages/sessions/{conversation_id}/cards"): {},
+    ("PUT", "/languages/turns/{turn_id}/corrections/{index}"): {"dismissed": True},
+    ("PATCH", "/languages/cards/{language_card_id}"): {"suspended": True},
+    ("POST", "/languages/cards/{language_card_id}/review"): {"rating": 3},
 }
 
 
@@ -212,7 +233,10 @@ def test_another_owner_cannot_reach_or_change_anything(
     borrarlo ni lanzar trabajos sobre ello desde ninguna ruta."""
     db = sqlite3.connect(settings.db_path)
     db.execute("INSERT INTO users(id, display_name, role) VALUES ('intruso', 'Otro', 'member')")
-    for table in ("subjects", "chat_threads", "cloud_consents", "live_sessions"):
+    for table in (
+        "subjects", "chat_threads", "cloud_consents", "live_sessions", "language_sessions",
+        "language_cards",
+    ):  # fmt: skip
         db.execute(f"UPDATE {table} SET owner_id = 'intruso'")  # noqa: S608
     db.commit()
     db.close()
@@ -263,6 +287,9 @@ def test_another_owner_cannot_reach_or_change_anything(
     assert client.get("/api/v1/study", headers=auth).json()["card"] is None
     assert client.get("/api/v1/cloud/status", headers=auth).json()["session_consents"] == []
     assert client.get("/api/v1/live", headers=auth).json() == []
+    assert client.get("/api/v1/languages/sessions", headers=auth).json() == []
+    assert client.get("/api/v1/languages/cards", headers=auth).json() == []
+    assert client.get("/api/v1/languages/study", headers=auth).json()["card"] is None
 
     assert _snapshot(settings.db_path) == before, "una petición cambió datos de otro usuario"
 

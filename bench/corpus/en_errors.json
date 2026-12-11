@@ -1,0 +1,432 @@
+{
+ "description": "Frases típicas de hispanohablantes con un error conocido (y frases correctas para medir correcciones falsas). Creadas para el benchmark; sin contenido real.",
+ "errors": [
+  {
+   "text": "Yesterday I go to the university by bus.",
+   "must": [
+    "went"
+   ],
+   "must_not": [
+    " go to"
+   ],
+   "wrong": "i go to"
+  },
+  {
+   "text": "I have 25 years.",
+   "must": [
+    "am 25",
+    "i'm 25"
+   ],
+   "must_not": [
+    "have 25"
+   ],
+   "wrong": "have 25"
+  },
+  {
+   "text": "She don't like coffee.",
+   "must": [
+    "doesn't",
+    "does not"
+   ],
+   "must_not": [
+    "don't"
+   ],
+   "wrong": "don't"
+  },
+  {
+   "text": "I am agree with you.",
+   "must": [
+    "i agree"
+   ],
+   "must_not": [
+    "am agree"
+   ],
+   "wrong": "am agree"
+  },
+  {
+   "text": "My sister is more tall than me.",
+   "must": [
+    "taller"
+   ],
+   "must_not": [
+    "more tall"
+   ],
+   "wrong": "more tall"
+  },
+  {
+   "text": "I didn't went to class today.",
+   "must": [
+    "didn't go",
+    "did not go"
+   ],
+   "must_not": [
+    "didn't went"
+   ],
+   "wrong": "didn't went"
+  },
+  {
+   "text": "He works in a hospital since 2020.",
+   "must": [
+    "has worked",
+    "has been working"
+   ],
+   "must_not": [
+    "he works"
+   ],
+   "wrong": "works in a hospital since"
+  },
+  {
+   "text": "I need to make my homework.",
+   "must": [
+    "do my homework"
+   ],
+   "must_not": [
+    "make my homework"
+   ],
+   "wrong": "make my homework"
+  },
+  {
+   "text": "There is many people in the library.",
+   "must": [
+    "are many",
+    "are a lot"
+   ],
+   "must_not": [
+    "is many"
+   ],
+   "wrong": "is many"
+  },
+  {
+   "text": "I'm boring in my classes.",
+   "must": [
+    "bored"
+   ],
+   "must_not": [
+    "boring"
+   ],
+   "wrong": "boring"
+  },
+  {
+   "text": "I want that you help me.",
+   "must": [
+    "want you to help"
+   ],
+   "must_not": [
+    "want that"
+   ],
+   "wrong": "want that"
+  },
+  {
+   "text": "People is very friendly here.",
+   "must": [
+    "people are"
+   ],
+   "must_not": [
+    "people is"
+   ],
+   "wrong": "people is"
+  },
+  {
+   "text": "I live here since three years.",
+   "must": [
+    "for three years"
+   ],
+   "must_not": [
+    "since three"
+   ],
+   "wrong": "since three years"
+  },
+  {
+   "text": "She explained me the problem.",
+   "must": [
+    "explained the problem to me",
+    "explained to me"
+   ],
+   "must_not": [
+    "explained me"
+   ],
+   "wrong": "explained me"
+  },
+  {
+   "text": "I am studying English since January.",
+   "must": [
+    "have been studying",
+    "'ve been studying"
+   ],
+   "must_not": [
+    "am studying"
+   ],
+   "wrong": "am studying english since"
+  },
+  {
+   "text": "Can you borrow me your pen?",
+   "must": [
+    "lend"
+   ],
+   "must_not": [
+    "borrow me"
+   ],
+   "wrong": "borrow me"
+  },
+  {
+   "text": "I go to the gym three times for week.",
+   "must": [
+    "a week",
+    "per week"
+   ],
+   "must_not": [
+    "for week"
+   ],
+   "wrong": "for week"
+  },
+  {
+   "text": "We discussed about the project.",
+   "must": [
+    "discussed the project"
+   ],
+   "must_not": [
+    "discussed about"
+   ],
+   "wrong": "discussed about"
+  },
+  {
+   "text": "I have a lot of homeworks.",
+   "must": [
+    "homework"
+   ],
+   "must_not": [
+    "homeworks"
+   ],
+   "wrong": "homeworks"
+  },
+  {
+   "text": "I am very exciting about the trip.",
+   "must": [
+    "excited"
+   ],
+   "must_not": [
+    "exciting"
+   ],
+   "wrong": "exciting"
+  },
+  {
+   "text": "He said me that he was tired.",
+   "must": [
+    "told me"
+   ],
+   "must_not": [
+    "said me"
+   ],
+   "wrong": "said me"
+  },
+  {
+   "text": "I arrived to the office at nine.",
+   "must": [
+    "arrived at"
+   ],
+   "must_not": [
+    "arrived to"
+   ],
+   "wrong": "arrived to"
+  },
+  {
+   "text": "It depends of the weather.",
+   "must": [
+    "depends on"
+   ],
+   "must_not": [
+    "depends of"
+   ],
+   "wrong": "depends of"
+  },
+  {
+   "text": "I didn't knew the answer.",
+   "must": [
+    "didn't know",
+    "did not know"
+   ],
+   "must_not": [
+    "didn't knew"
+   ],
+   "wrong": "didn't knew"
+  },
+  {
+   "text": "My father is engineer.",
+   "must": [
+    "an engineer"
+   ],
+   "must_not": [
+    "is engineer"
+   ],
+   "wrong": "is engineer"
+  },
+  {
+   "text": "I have been in London last year.",
+   "must": [
+    "was in london",
+    "went to london"
+   ],
+   "must_not": [
+    "have been"
+   ],
+   "wrong": "have been in london last year"
+  },
+  {
+   "text": "She is married with a doctor.",
+   "must": [
+    "married to"
+   ],
+   "must_not": [
+    "married with"
+   ],
+   "wrong": "married with"
+  },
+  {
+   "text": "I usually wake up at the 7.",
+   "must": [
+    "at 7",
+    "at seven"
+   ],
+   "must_not": [
+    "at the 7",
+    "at the seven"
+   ],
+   "wrong": "at the"
+  },
+  {
+   "text": "What means this word?",
+   "must": [
+    "what does this word mean"
+   ],
+   "must_not": [
+    "what means"
+   ],
+   "wrong": "what means"
+  },
+  {
+   "text": "I must to finish this report.",
+   "must": [
+    "must finish"
+   ],
+   "must_not": [
+    "must to"
+   ],
+   "wrong": "must to"
+  },
+  {
+   "text": "The informations are on the website.",
+   "must": [
+    "information is"
+   ],
+   "must_not": [
+    "informations"
+   ],
+   "wrong": "informations"
+  },
+  {
+   "text": "I'm used to wake up early.",
+   "must": [
+    "used to waking",
+    "usually wake"
+   ],
+   "must_not": [
+    "used to wake"
+   ],
+   "wrong": "used to wake"
+  },
+  {
+   "text": "If I will have time, I will call you.",
+   "must": [
+    "if i have time"
+   ],
+   "must_not": [
+    "if i will have"
+   ],
+   "wrong": "will have time"
+  },
+  {
+   "text": "I look forward to see you.",
+   "must": [
+    "forward to seeing"
+   ],
+   "must_not": [
+    "to see you"
+   ],
+   "wrong": "to see you"
+  },
+  {
+   "text": "We was very tired after the exam.",
+   "must": [
+    "we were"
+   ],
+   "must_not": [
+    "we was"
+   ],
+   "wrong": "we was"
+  },
+  {
+   "text": "I eated pizza for dinner.",
+   "must": [
+    "ate"
+   ],
+   "must_not": [
+    "eated"
+   ],
+   "wrong": "eated"
+  },
+  {
+   "text": "She has two childs.",
+   "must": [
+    "children"
+   ],
+   "must_not": [
+    "childs"
+   ],
+   "wrong": "childs"
+  },
+  {
+   "text": "I'm going to the home now.",
+   "must": [
+    "going home"
+   ],
+   "must_not": [
+    "the home"
+   ],
+   "wrong": "the home"
+  },
+  {
+   "text": "This morning I wake up very late.",
+   "must": [
+    "woke"
+   ],
+   "must_not": [
+    " wake up very"
+   ],
+   "wrong": "i wake up"
+  },
+  {
+   "text": "I didn't sleep good last night.",
+   "must": [
+    "sleep well"
+   ],
+   "must_not": [
+    "sleep good"
+   ],
+   "wrong": "sleep good"
+  }
+ ],
+ "correct": [
+  "I went to the supermarket after class.",
+  "She has been working here for two years.",
+  "We usually have lunch at the cafeteria.",
+  "I'm looking forward to the weekend.",
+  "My brother is an engineer.",
+  "I didn't have time to finish my homework.",
+  "There are a lot of people in the park today.",
+  "He told me that he was tired.",
+  "If I have time, I'll call you tonight.",
+  "I've lived in this city since 2019.",
+  "Honestly, I'm kinda tired today.",
+  "Gonna grab a coffee before my next class."
+ ]
+}

@@ -1,13 +1,17 @@
 mod backend;
+mod clip;
 mod grants;
 mod proxy;
 mod recorder;
+mod speech;
 mod updater;
 
 use backend::{Backend, BackendStatus};
+use clip::Clips;
 use grants::Grants;
 use recorder::Recorder;
 use serde::{Deserialize, Serialize};
+use speech::Speech;
 use std::path::PathBuf;
 use std::time::Duration;
 use tauri::{AppHandle, DragDropEvent, Emitter, Manager, RunEvent, State, WindowEvent};
@@ -282,9 +286,13 @@ async fn start_recording(
     app: AppHandle,
     backend: State<'_, Backend>,
     recorder: State<'_, Recorder>,
+    clips: State<'_, Clips>,
     request: StartRecording,
 ) -> Result<recorder::Status, String> {
     ensure_ready(&backend)?;
+    if clips.is_active() {
+        return Err("Termina primero el mensaje de voz de la práctica de idiomas".into());
+    }
     let t = &request.target;
     if t.title.trim().is_empty() || t.title.len() > 300 {
         return Err("Escribe un título para la grabación".into());
@@ -316,6 +324,55 @@ fn pause_recording(
     resume: bool,
 ) -> Result<recorder::Status, String> {
     recorder.pause(resume)
+}
+
+// ------------------------------------------------------------------ idiomas (Fase 11)
+#[tauri::command]
+fn start_clip(
+    recorder: State<'_, Recorder>,
+    clips: State<'_, Clips>,
+    device_id: Option<String>,
+) -> Result<clip::ClipStatus, String> {
+    if recorder.active_id().is_some() {
+        return Err("Hay una grabación de clase en curso: termina antes de practicar".into());
+    }
+    clips.start(device_id.as_deref())
+}
+
+#[tauri::command]
+fn clip_status(clips: State<'_, Clips>) -> clip::ClipStatus {
+    clips.status()
+}
+
+#[tauri::command]
+async fn stop_clip(clips: State<'_, Clips>) -> Result<clip::ClipOut, String> {
+    clips.stop()
+}
+
+#[tauri::command]
+fn cancel_clip(clips: State<'_, Clips>) {
+    clips.cancel();
+}
+
+#[tauri::command]
+async fn list_voices(speech: State<'_, Speech>) -> Result<Vec<speech::Voice>, String> {
+    Ok(speech.voices().await)
+}
+
+/// Lee el texto con una voz de macOS y espera a que termine (`true`: se interrumpió).
+#[tauri::command]
+async fn speak(
+    speech: State<'_, Speech>,
+    text: String,
+    voice: Option<String>,
+    rate: u32,
+) -> Result<bool, String> {
+    speech.speak(&text, voice.as_deref(), rate).await
+}
+
+#[tauri::command]
+fn stop_speaking(speech: State<'_, Speech>) {
+    speech.stop();
 }
 
 #[derive(Serialize)]
@@ -423,6 +480,11 @@ pub fn run() {
         .setup(|app| {
             let root = app.path().app_data_dir()?.join("recordings");
             app.manage(Recorder::new(root));
+            // Mismo sitio que lee el backend (`<datos>/practice`); se vacía al abrir.
+            let clips = Clips::new(app.path().app_data_dir()?.join("practice"));
+            clips.sweep();
+            app.manage(clips);
+            app.manage(Speech::default());
             backend::start(app.handle()).map_err(|e| {
                 log::error!("No se pudo iniciar el backend: {e}");
                 e
@@ -450,6 +512,13 @@ pub fn run() {
             recover_recording,
             discard_recording,
             open_ollama_download,
+            start_clip,
+            clip_status,
+            stop_clip,
+            cancel_clip,
+            list_voices,
+            speak,
+            stop_speaking,
             updater::check_update,
             updater::install_update
         ])
@@ -459,6 +528,12 @@ pub fn run() {
     app.run(|handle, event| {
         if let RunEvent::Exit = event {
             // Cierra los archivos de una grabación en curso: quedará como recuperable.
+            if let Some(clips) = handle.try_state::<Clips>() {
+                clips.cancel();
+            }
+            if let Some(speech) = handle.try_state::<Speech>() {
+                speech.stop();
+            }
             if let Some(recorder) = handle.try_state::<Recorder>() {
                 recorder.shutdown();
             }

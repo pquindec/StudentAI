@@ -79,6 +79,17 @@ export type CloudKind = CloudPreviewIn['kind']
 export type CloudTask = 'chat' | 'docs' | 'generate' | 'review'
 /** Petición de vista previa: solo `kind` es obligatorio (el resto tiene valor por defecto). */
 export type CloudAsk = Pick<CloudPreviewIn, 'kind'> & Partial<CloudPreviewIn>
+export type LangSession = S['LangSessionListOut']
+export type LangSessionDetail = S['LangSessionDetailOut']
+export type LangSessionIn = S['LangSessionIn']
+export type LangTurn = S['LangTurnOut']
+export type LangCorrection = S['LangCorrectionOut']
+export type LangSummary = S['LangSummaryOut']
+export type LangCard = S['LangCardOut']
+export type LangStudy = S['LangStudyOut']
+export type LangLevel = LangSessionIn['level']
+export type LangTopic = LangSessionIn['topic']
+export type LangKind = LangCorrection['kind']
 export type SourceKind = Source['kind']
 export type SourceStatus = Source['status']
 
@@ -453,6 +464,60 @@ export class ApiClient {
   }
   stats(params: { subject_id?: string; days?: number }): Promise<Stats> {
     return this.call('GET', `/api/v1/stats${query(params)}`)
+  }
+
+  // --- Idiomas (Fase 11)
+  langSessions(): Promise<LangSession[]> {
+    return this.call('GET', '/api/v1/languages/sessions')
+  }
+  createLangSession(body: LangSessionIn): Promise<LangSessionDetail> {
+    return this.call('POST', '/api/v1/languages/sessions', body)
+  }
+  getLangSession(sessionId: string): Promise<LangSessionDetail> {
+    return this.call('GET', `/api/v1/languages/sessions/${id(sessionId)}`)
+  }
+  deleteLangSession(sessionId: string): Promise<void> {
+    return this.call('DELETE', `/api/v1/languages/sessions/${id(sessionId)}`)
+  }
+  sendLangMessage(sessionId: string, text: string): Promise<LangSessionDetail> {
+    return this.call('POST', `/api/v1/languages/sessions/${id(sessionId)}/messages`, { text })
+  }
+  finishLangSession(sessionId: string): Promise<LangSessionDetail> {
+    return this.call('POST', `/api/v1/languages/sessions/${id(sessionId)}/finish`)
+  }
+  dismissCorrection(turnId: string, index: number, dismissed: boolean): Promise<LangSessionDetail> {
+    return this.call('PUT', `/api/v1/languages/turns/${id(turnId)}/corrections/${index}`, {
+      dismissed,
+    })
+  }
+  createLangCards(
+    sessionId: string,
+    turnIds: string[],
+  ): Promise<{ created: number; skipped: number }> {
+    return this.call('POST', `/api/v1/languages/sessions/${id(sessionId)}/cards`, {
+      turn_ids: turnIds,
+    })
+  }
+  langCards(): Promise<LangCard[]> {
+    return this.call('GET', '/api/v1/languages/cards')
+  }
+  updateLangCard(cardId: string, suspended: boolean): Promise<LangCard> {
+    return this.call('PATCH', `/api/v1/languages/cards/${id(cardId)}`, { suspended })
+  }
+  deleteLangCard(cardId: string): Promise<void> {
+    return this.call('DELETE', `/api/v1/languages/cards/${id(cardId)}`)
+  }
+  langStudy(): Promise<LangStudy> {
+    return this.call('GET', '/api/v1/languages/study')
+  }
+  reviewLangCard(cardId: string, rating: Rating, durationMs: number): Promise<LangCard> {
+    return this.call('POST', `/api/v1/languages/cards/${id(cardId)}/review`, {
+      rating,
+      duration_ms: durationMs,
+    })
+  }
+  transcribeClip(clip: string): Promise<{ text: string }> {
+    return this.call('POST', '/api/v1/languages/transcribe', { clip })
   }
 
   // --- Trabajos en segundo plano

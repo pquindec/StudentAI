@@ -1,0 +1,19 @@
+{
+ "model": "qwen3.5:9b",
+ "variant": "correction_only",
+ "errors_fixed": 38,
+ "errors_total": 40,
+ "false_corrections": 0,
+ "correct_total": 12,
+ "seconds_median": 4.08,
+ "case_with_history_bug": [
+  "ok",
+  "ok",
+  "ok",
+  "ok"
+ ],
+ "wrong": [
+  "We discussed about the project. → We talked about the project.",
+  "I arrived to the office at nine. → I arrived to the office at nine."
+ ]
+}

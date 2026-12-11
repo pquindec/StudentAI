@@ -1374,6 +1374,205 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/languages/sessions': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Sessions */
+    get: operations['list_sessions_api_v1_languages_sessions_get']
+    put?: never
+    /** Create Session */
+    post: operations['create_session_api_v1_languages_sessions_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/sessions/{conversation_id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Session */
+    get: operations['get_session_api_v1_languages_sessions__conversation_id__get']
+    put?: never
+    post?: never
+    /** Delete Session */
+    delete: operations['delete_session_api_v1_languages_sessions__conversation_id__delete']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/sessions/{conversation_id}/messages': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Send Message
+     * @description Corrige tu mensaje y devuelve la conversación con la respuesta del tutor (local).
+     */
+    post: operations['send_message_api_v1_languages_sessions__conversation_id__messages_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/sessions/{conversation_id}/finish': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Finish Session */
+    post: operations['finish_session_api_v1_languages_sessions__conversation_id__finish_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/turns/{turn_id}/corrections/{index}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /**
+     * Dismiss Correction
+     * @description Marca una corrección como «no era un error» (no irá a las tarjetas) o la recupera.
+     */
+    put: operations['dismiss_correction_api_v1_languages_turns__turn_id__corrections__index__put']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/sessions/{conversation_id}/cards': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Create Cards */
+    post: operations['create_cards_api_v1_languages_sessions__conversation_id__cards_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/transcribe': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Transcribe
+     * @description Transcribe en inglés un clip grabado por la app (en la carpeta de práctica) y lo borra.
+     */
+    post: operations['transcribe_api_v1_languages_transcribe_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/cards': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Cards */
+    get: operations['list_cards_api_v1_languages_cards_get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/cards/{language_card_id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    /** Delete Card */
+    delete: operations['delete_card_api_v1_languages_cards__language_card_id__delete']
+    options?: never
+    head?: never
+    /** Update Card */
+    patch: operations['update_card_api_v1_languages_cards__language_card_id__patch']
+    trace?: never
+  }
+  '/api/v1/languages/study': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Study */
+    get: operations['study_api_v1_languages_study_get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/languages/cards/{language_card_id}/review': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Review Card */
+    post: operations['review_card_api_v1_languages_cards__language_card_id__review_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -2304,6 +2503,244 @@ export interface components {
       started_at: string | null
       /** Finished At */
       finished_at: string | null
+    }
+    /** LangCardOut */
+    LangCardOut: {
+      /** Id */
+      id: string
+      /** Front */
+      front: string
+      /** Back */
+      back: string
+      /**
+       * State
+       * @enum {string}
+       */
+      state: 'new' | 'learning' | 'review' | 'relearning'
+      /** Due At */
+      due_at: string
+      /** Reps */
+      reps: number
+      /** Lapses */
+      lapses: number
+      /** Mastered */
+      mastered: boolean
+      /** Suspended */
+      suspended: boolean
+      /** Created At */
+      created_at: string
+    }
+    /** LangCardPatch */
+    LangCardPatch: {
+      /** Suspended */
+      suspended: boolean
+    }
+    /** LangCardsCreatedOut */
+    LangCardsCreatedOut: {
+      /** Created */
+      created: number
+      /** Skipped */
+      skipped: number
+    }
+    /** LangCardsIn */
+    LangCardsIn: {
+      /** Turn Ids */
+      turn_ids?: string[]
+    }
+    /** LangCorrectionOut */
+    LangCorrectionOut: {
+      /** Original */
+      original: string
+      /** Corrected */
+      corrected: string
+      /** Explanation */
+      explanation: string
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind:
+        | 'grammar'
+        | 'verb_tense'
+        | 'vocabulary'
+        | 'word_order'
+        | 'preposition'
+        | 'spelling'
+        | 'other'
+      /**
+       * Dismissed
+       * @default false
+       */
+      dismissed: boolean
+    }
+    /** LangDismissIn */
+    LangDismissIn: {
+      /**
+       * Dismissed
+       * @default true
+       */
+      dismissed: boolean
+    }
+    /** LangMessageIn */
+    LangMessageIn: {
+      /** Text */
+      text: string
+    }
+    /** LangReviewIn */
+    LangReviewIn: {
+      /**
+       * Rating
+       * @enum {integer}
+       */
+      rating: 1 | 2 | 3 | 4
+      /**
+       * Duration Ms
+       * @default 0
+       */
+      duration_ms: number
+    }
+    /** LangSessionDetailOut */
+    LangSessionDetailOut: {
+      /** Id */
+      id: string
+      /**
+       * Language
+       * @constant
+       */
+      language: 'en'
+      /**
+       * Level
+       * @enum {string}
+       */
+      level: 'A2' | 'B1' | 'B2' | 'C1'
+      /**
+       * Topic
+       * @enum {string}
+       */
+      topic: 'day' | 'university' | 'work' | 'free' | 'interview' | 'restaurant' | 'travel'
+      /** Title */
+      title: string
+      /** Ended At */
+      ended_at: string | null
+      /** Created At */
+      created_at: string
+      /** Updated At */
+      updated_at: string
+      /** Turns */
+      turns: components['schemas']['LangTurnOut'][]
+      summary: components['schemas']['LangSummaryOut']
+    }
+    /** LangSessionIn */
+    LangSessionIn: {
+      /**
+       * Level
+       * @default B1
+       * @enum {string}
+       */
+      level: 'A2' | 'B1' | 'B2' | 'C1'
+      /**
+       * Topic
+       * @default day
+       * @enum {string}
+       */
+      topic: 'day' | 'university' | 'work' | 'free' | 'interview' | 'restaurant' | 'travel'
+      /** Title */
+      title: string
+    }
+    /** LangSessionListOut */
+    LangSessionListOut: {
+      /** Id */
+      id: string
+      /**
+       * Language
+       * @constant
+       */
+      language: 'en'
+      /**
+       * Level
+       * @enum {string}
+       */
+      level: 'A2' | 'B1' | 'B2' | 'C1'
+      /**
+       * Topic
+       * @enum {string}
+       */
+      topic: 'day' | 'university' | 'work' | 'free' | 'interview' | 'restaurant' | 'travel'
+      /** Title */
+      title: string
+      /** Ended At */
+      ended_at: string | null
+      /** Created At */
+      created_at: string
+      /** Updated At */
+      updated_at: string
+      /** Messages */
+      messages: number
+      /** Corrections */
+      corrections: number
+      /** Preview */
+      preview: string | null
+    }
+    /** LangStudyOut */
+    LangStudyOut: {
+      card: components['schemas']['LangCardOut'] | null
+      /** Intervals */
+      intervals: components['schemas']['IntervalOut'][]
+      /** Learning */
+      learning: number
+      /** Review */
+      review: number
+      /** New */
+      new: number
+      /** Next Due At */
+      next_due_at: string | null
+    }
+    /** LangSummaryOut */
+    LangSummaryOut: {
+      /** Messages */
+      messages: number
+      /** Words */
+      words: number
+      /** Corrections */
+      corrections: number
+      /** By Kind */
+      by_kind: {
+        [key: string]: number
+      }
+      /** Turns With Errors */
+      turns_with_errors: string[]
+    }
+    /** LangTranscribeIn */
+    LangTranscribeIn: {
+      /** Clip */
+      clip: string
+    }
+    /** LangTranscribeOut */
+    LangTranscribeOut: {
+      /** Text */
+      text: string
+    }
+    /** LangTurnOut */
+    LangTurnOut: {
+      /** Id */
+      id: string
+      /** Position */
+      position: number
+      /**
+       * Role
+       * @enum {string}
+       */
+      role: 'user' | 'tutor'
+      /** Text */
+      text: string
+      /** Corrected */
+      corrected: string | null
+      /** Natural */
+      natural: string | null
+      /** Corrections */
+      corrections: components['schemas']['LangCorrectionOut'][]
+      /** Created At */
+      created_at: string
     }
     /** LiveAnswerOut */
     LiveAnswerOut: {
@@ -6700,6 +7137,428 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['SetupOut']
+        }
+      }
+    }
+  }
+  list_sessions_api_v1_languages_sessions_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangSessionListOut'][]
+        }
+      }
+    }
+  }
+  create_session_api_v1_languages_sessions_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangSessionIn']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangSessionDetailOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  get_session_api_v1_languages_sessions__conversation_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        conversation_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangSessionDetailOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  delete_session_api_v1_languages_sessions__conversation_id__delete: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        conversation_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  send_message_api_v1_languages_sessions__conversation_id__messages_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        conversation_id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangMessageIn']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangSessionDetailOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  finish_session_api_v1_languages_sessions__conversation_id__finish_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        conversation_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangSessionDetailOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  dismiss_correction_api_v1_languages_turns__turn_id__corrections__index__put: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        turn_id: string
+        index: number
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangDismissIn']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangSessionDetailOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  create_cards_api_v1_languages_sessions__conversation_id__cards_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        conversation_id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangCardsIn']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangCardsCreatedOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  transcribe_api_v1_languages_transcribe_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangTranscribeIn']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangTranscribeOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  list_cards_api_v1_languages_cards_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangCardOut'][]
+        }
+      }
+    }
+  }
+  delete_card_api_v1_languages_cards__language_card_id__delete: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        language_card_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  update_card_api_v1_languages_cards__language_card_id__patch: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        language_card_id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangCardPatch']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangCardOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
+        }
+      }
+    }
+  }
+  study_api_v1_languages_study_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangStudyOut']
+        }
+      }
+    }
+  }
+  review_card_api_v1_languages_cards__language_card_id__review_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        language_card_id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LangReviewIn']
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['LangCardOut']
+        }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HTTPValidationError']
         }
       }
     }

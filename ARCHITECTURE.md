@@ -501,4 +501,6 @@ Ver **`TASKS.md`**: fases 0.5 a 10 con entregables y criterios de aceptación.
 
 **Fase 10 (2026-11-10, decidido con el usuario):** FFmpeg propio compilado como LGPL (el de Homebrew es GPL) y whisper.cpp estático, ambos dentro del `.app` (`Resources/bin`, primero en el PATH del backend); `cloudflared` **no** se incluye (se instala aparte con Homebrew); actualizador de Tauri con versiones firmadas en GitHub Releases, consultado solo a petición del usuario; asistente de configuración la primera vez (Ollama sigue siendo la app oficial, instalada por el usuario).
 
+**Fase 11 (2026-11-15, decidido con el usuario):** módulo «Idiomas» aparte de las asignaturas (tablas propias `language_*`, migración 0011, mismo planificador FSRS que las flashcards); voces de macOS (`/usr/bin/say` desde Rust, sin red ni dependencias); micrófono con clips cortos en memoria (`clip.rs`, reutiliza el stream de `recorder.rs`), transcritos con whisper en inglés y borrados al momento; tutor **síncrono** (no es un trabajo en cola) con dos llamadas locales en paralelo, corrección sin historial y respuesta con historial (BENCHMARKS §11.3); nada va a la nube.
+
 **Pendientes:** ninguna que bloquee la Fase 1.
